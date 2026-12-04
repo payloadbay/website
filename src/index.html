@@ -207,8 +207,9 @@
             <span class="step-number">03</span>
             <h3>Deliver &amp; recover</h3>
             <p>
-              Inspect outgoing attempts and responses. Retry failed deliveries
-              or replay an event against a chosen publication.
+              Deliver to the first healthy target in a priority list, or keep
+              the event queued until a health check passes. Inspect every
+              attempt, then retry or replay by hand.
             </p>
           </li>
         </ol>
@@ -325,7 +326,8 @@
             </div>
             <ul class="check-list">
               <li>No software license fee</li>
-              <li>Coordinated Docker images</li>
+              <li>Docker Compose, built from source during the alpha</li>
+              <li>One container plus PostgreSQL for forwarding-only setups</li>
               <li>PostgreSQL-backed event history</li>
               <li>No default commercial usage quotas</li>
               <li>Your SMTP and your recovery backups</li>
@@ -375,6 +377,17 @@
             <p>
               No. Delivery is at least once, so receivers must deduplicate.
               Retries, replay and recovery can result in repeat delivery.
+            </p>
+          </details>
+          <details>
+            <summary>What happens when my application is down?</summary>
+            <p>
+              The original request is stored before Payload Bay answers the
+              provider. With a target group, delivery goes to the first healthy
+              target in priority order and fails over when a target stops
+              responding. If no target is healthy, the event waits and is
+              delivered when a health check passes, or fails after a time limit
+              you set. Delivery is at least once.
             </p>
           </details>
           <details>
