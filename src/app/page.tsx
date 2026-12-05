@@ -14,7 +14,7 @@ import { AlphaChip } from "@/components/alpha-chip";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import {
-  EventsWindow,
+  EventsListWindow,
   Illustration,
   InspectorWindow,
   PhoneCard,
@@ -95,8 +95,8 @@ export default function Home() {
             </div>
           </div>
           <div className="hero__shot">
-            <Illustration caption="Illustration of the event list and event inspector with example data">
-              <EventsWindow />
+            <Illustration caption="Illustration of an event list with delivery statuses and example data">
+              <EventsListWindow />
             </Illustration>
           </div>
         </div>
@@ -159,14 +159,9 @@ export default function Home() {
                 Learn more <IconArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
-            <div className="mock-stack">
-              <Illustration caption="Illustration of an event inspector with a failed attempt, a successful attempt and a replay button">
-                <InspectorWindow />
-              </Illustration>
-              <Illustration caption="Illustration of an event card on a phone with failed attempts and a replay button" className="mock-stack__phone">
-                <PhoneCard />
-              </Illustration>
-            </div>
+            <Illustration caption="Illustration of an event inspector with a failed attempt, a successful attempt and a replay button">
+              <InspectorWindow />
+            </Illustration>
           </div>
 
           <div className="feature feature--flip">
@@ -201,6 +196,21 @@ export default function Home() {
               <RunnerWindow />
             </Illustration>
           </div>
+
+          <div className="feature feature--flip">
+            <div className="feature__copy">
+              <h3 className="h2">Check events from your phone</h3>
+              <p className="lead">
+                Open an event, see which attempts failed and replay it
+                wherever you are.
+              </p>
+            </div>
+            <div className="feature__phone">
+              <Illustration caption="Illustration of an event card on a phone with failed attempts and a replay button">
+                <PhoneCard />
+              </Illustration>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -210,20 +220,30 @@ export default function Home() {
             <h2 className="h2" id="modes-title">
               Hosted or self-hosted
             </h2>
+            <p className="lead">The same open source software, your choice of where it runs.</p>
           </div>
           <div className="split">
             <div>
               <h3 className="h3">Hosted</h3>
-              <p>Sign in and start receiving events. Nothing to install.</p>
+              <p>
+                Sign in and start receiving events. Nothing to install.
+                Pricing is coming soon.
+              </p>
               <Link className="more" href={appUrl}>
                 Get started <IconArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
             <div>
               <h3 className="h3">Self-hosted</h3>
-              <p>Run the same software on your own server, free and open source.</p>
+              <p>
+                Free and open source under the AGPL. Run it on your own server
+                and keep your data with you.
+              </p>
               <Link className="more" href="/self-hosting/">
                 Self-hosting guide <IconArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link className="more" href="/license/">
+                License <IconArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>

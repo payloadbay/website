@@ -285,14 +285,6 @@ svg {
   position: relative;
   margin-top: 56px;
 }
-.hero__shot::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 120px;
-  background: linear-gradient(to bottom, transparent, var(--background));
-  pointer-events: none;
-}
 
 /* Frames */
 .browser-frame {
@@ -1468,4 +1460,12 @@ svg {
   .feature--flip {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
+}
+
+.feature__phone {
+  display: flex;
+  justify-content: center;
+}
+.feature__phone .mock {
+  width: min(100%, 300px);
 }

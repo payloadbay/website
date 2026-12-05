@@ -31,7 +31,7 @@ bun run og         # regenerate public/assets/social.png (needs Playwright, see 
 
 Product behavior comes from `payloadbay/payloadbay`. Do not advertise planned
 runners, paid plans, prices, or enterprise licenses as shipped. Pricing is shown
-as not announced until the maintainer publishes it.
+as coming soon until the maintainer publishes it.
 
 Mockups in `src/components/mockups.tsx` use example data (`example.test` hosts).
 They illustrate the product and are hidden from assistive technology. Do not add

@@ -10,7 +10,7 @@ import { appUrl, discussionsUrl, docsUrl, sourceUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Self-hosting Payload Bay is free and open source. Hosted pricing has not been announced.",
+    "Self-hosting Payload Bay is free and open source. Hosted pricing is coming soon.",
   alternates: { canonical: "./" },
 };
 
@@ -18,7 +18,7 @@ const faq: FaqItem[] = [
   {
     question: "How much does the hosted version cost?",
     answer:
-      "Pricing has not been announced. This page will list prices and limits once they exist.",
+      "Pricing is coming soon.",
   },
   {
     question: "Is self-hosting really free?",
@@ -72,8 +72,7 @@ export default function Pricing() {
         <p className="eyebrow">Pricing</p>
         <h1 className="h1">Hosted or self-hosted</h1>
         <p className="lead">
-          Self-hosting is free and open source. Hosted pricing has not been
-          announced yet.
+          Self-hosting is free and open source. Hosted pricing is coming soon.
         </p>
       </div>
 
@@ -86,12 +85,12 @@ export default function Pricing() {
             highlighted
             title="Hosted"
             description="Use the managed instance at app.payloadbay.dev."
-            price="Pricing not announced yet"
-            note="No prices or plan limits are published."
+            price="Coming soon"
+            note="Hosted pricing is coming soon."
             features={[
               "Nothing to install or maintain",
               "Forwarding, failover, retries and replay",
-              "Alpha status, no service level agreement",
+              "Sign in and start receiving events",
             ]}
           >
             <ButtonLink href={appUrl} size="lg">
@@ -141,18 +140,13 @@ export default function Pricing() {
               <tbody>
                 <tr>
                   <th scope="row">Price</th>
-                  <td>Not announced yet</td>
+                  <td>Coming soon</td>
                   <td>Free. You pay for your own server.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Who runs it</th>
-                  <td>The Payload Bay project</td>
-                  <td>You</td>
-                </tr>
-                <tr>
-                  <th scope="row">Updates</th>
-                  <td>Applied for you</td>
-                  <td>You apply new versions yourself</td>
+                  <th scope="row">Setup</th>
+                  <td>Sign in and start</td>
+                  <td>Run it on your own server</td>
                 </tr>
                 <tr>
                   <th scope="row">Your data</th>
@@ -164,8 +158,8 @@ export default function Pricing() {
                 </tr>
                 <tr>
                   <th scope="row">Support</th>
-                  <td>Alpha. No service level agreement.</td>
-                  <td>Community help in GitHub Discussions</td>
+                  <td>GitHub Discussions</td>
+                  <td>GitHub Discussions</td>
                 </tr>
               </tbody>
             </table>

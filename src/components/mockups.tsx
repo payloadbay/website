@@ -149,6 +149,14 @@ export function EventsWindow() {
   );
 }
 
+export function EventsListWindow() {
+  return (
+    <Window title="Events">
+      <EventList />
+    </Window>
+  );
+}
+
 export function InspectorWindow() {
   return (
     <Window title="Event inspector">
