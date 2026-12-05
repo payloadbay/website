@@ -6,7 +6,6 @@ import {
   IconCode,
   IconDatabase,
   IconLogin2,
-  IconPlugConnected,
   IconRepeat,
   IconRoute,
   IconWebhook,
@@ -22,46 +21,45 @@ import {
   RouteWindow,
   RunnerWindow,
 } from "@/components/mockups";
-import { docUrl } from "@/lib/docs";
-import { appUrl, sourceUrl } from "@/lib/site";
+import { appUrl, docsUrl, sourceUrl } from "@/lib/site";
 
 const capabilities = [
   {
     icon: IconWebhook,
     title: "Receive",
-    text: "A stable URL per source. Payload Bay verifies the request and answers the provider right away.",
+    text: "One stable URL per source. Providers get an answer right away.",
   },
   {
     icon: IconDatabase,
     title: "Store",
-    text: "The original body and headers are saved before anything else happens, so nothing depends on your app being up.",
+    text: "The original request is saved first, so nothing depends on your app being up.",
   },
   {
     icon: IconRoute,
     title: "Forward with failover",
-    text: "Each event goes to the first healthy target. If it fails, the next one is tried.",
+    text: "Each event goes to the first healthy target, and the next one if it fails.",
   },
   {
     icon: IconRepeat,
     title: "Retry and replay",
-    text: "Failed deliveries retry with backoff. Replay any stored event with one action.",
+    text: "Failed deliveries retry with backoff. Replay any event in one click.",
   },
   {
     icon: IconCode,
     title: "Scripts",
-    text: "Verify signatures and shape responses with TypeScript that runs in a sandbox.",
+    text: "Check signatures and shape responses with TypeScript.",
   },
   {
     icon: IconBroadcast,
     title: "Broadcast",
-    text: "Send one event to several targets at once, each tracked on its own.",
+    text: "Send one event to several targets and track each one.",
   },
 ];
 
 const steps = [
-  { title: "Point the provider at your Payload Bay URL", text: "Create a source and copy its ingress URL." },
-  { title: "Add targets to a route", text: "List your HTTP targets in priority order, each with a health check." },
-  { title: "Watch events arrive", text: "Inspect each request and every delivery attempt. Replay when needed." },
+  { title: "Connect a source", text: "Point your provider at a Payload Bay URL." },
+  { title: "Add your targets", text: "List where events should go, in priority order." },
+  { title: "Watch it run", text: "Inspect every request and attempt, and replay when needed." },
 ];
 
 export default function Home() {
@@ -78,16 +76,16 @@ export default function Home() {
               A safe landing place for every event
             </h1>
             <p className="lead">
-              Payload Bay receives webhooks, stores the original request and
-              forwards it to a healthy target. Failed deliveries retry, and any
-              event can be replayed.
+              Payload Bay receives your webhooks, keeps the original request
+              and delivers it to a healthy target. Failed deliveries retry, and
+              any event can be replayed.
             </p>
             <div className="actions">
               <ButtonLink href={appUrl} size="lg">
                 <IconLogin2 size={20} aria-hidden="true" />
                 Get started
               </ButtonLink>
-              <ButtonLink href="/docs/" size="lg" variant="secondary">
+              <ButtonLink href={docsUrl} size="lg" variant="secondary">
                 Read the docs
               </ButtonLink>
               <ButtonLink href={sourceUrl} size="lg" variant="tertiary">
@@ -106,17 +104,16 @@ export default function Home() {
 
       <section className="section" id="what-it-does" aria-labelledby="what-title">
         <div className="container">
-          <p className="eyebrow">What it does</p>
-          <h2 className="h2" id="what-title">
-            Everything between the provider and your application
-          </h2>
-          <ul className="grid grid--3" style={{ listStyle: "none", margin: "40px 0 0", padding: 0 }}>
+          <div className="section-head">
+            <h2 className="h2" id="what-title">
+              Everything between the provider and your application
+            </h2>
+          </div>
+          <ul className="traits">
             {capabilities.map((item) => (
-              <li className="panel" key={item.title}>
-                <span className="icon-tile">
-                  <item.icon size={24} aria-hidden="true" />
-                </span>
-                <h3 className="h3">{item.title}</h3>
+              <li key={item.title}>
+                <item.icon size={22} aria-hidden="true" />
+                <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>
             ))}
@@ -126,17 +123,18 @@ export default function Home() {
 
       <section className="section section--band" id="how-it-works" aria-labelledby="how-title">
         <div className="container">
-          <p className="eyebrow">How it works</p>
-          <h2 className="h2" id="how-title">
-            Three steps
-          </h2>
-          <ol className="grid grid--3" style={{ listStyle: "none", margin: "40px 0 0", padding: 0 }}>
+          <div className="section-head">
+            <h2 className="h2" id="how-title">
+              Up and running in three steps
+            </h2>
+          </div>
+          <ol className="steps">
             {steps.map((step, index) => (
-              <li className="panel" key={step.title}>
-                <span className="step-number" aria-hidden="true">
+              <li key={step.title}>
+                <span className="steps__n" aria-hidden="true">
                   {index + 1}
                 </span>
-                <h3 className="h3">{step.title}</h3>
+                <h3>{step.title}</h3>
                 <p>{step.text}</p>
               </li>
             ))}
@@ -152,19 +150,14 @@ export default function Home() {
 
           <div className="feature">
             <div className="feature__copy">
-              <h3 className="h2" style={{ fontSize: "1.7rem" }}>
-                Inspect every request and attempt
-              </h3>
+              <h3 className="h2">See every request and attempt</h3>
               <p className="lead">
-                Read the stored request, see which target answered, and replay
-                the event after you fix the receiver.
+                Read the stored request, check which target answered, and
+                replay the event once the receiver is fixed.
               </p>
-              <div className="actions">
-                <ButtonLink href={docUrl("api")} variant="secondary">
-                  API docs
-                  <IconArrowRight size={18} aria-hidden="true" />
-                </ButtonLink>
-              </div>
+              <Link className="more" href={docsUrl}>
+                Learn more <IconArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
             <div className="mock-stack">
               <Illustration caption="Illustration of an event inspector with a failed attempt, a successful attempt and a replay button">
@@ -178,20 +171,14 @@ export default function Home() {
 
           <div className="feature feature--flip">
             <div className="feature__copy">
-              <h3 className="h2" style={{ fontSize: "1.7rem" }}>
-                Failover across ordered targets
-              </h3>
+              <h3 className="h2">Fail over between targets</h3>
               <p className="lead">
                 Order your targets by priority. A failing target is skipped
-                until its health check passes again. Switch a group to
-                broadcast to deliver to all of them.
+                until it recovers. Switch to broadcast to reach all of them.
               </p>
-              <div className="actions">
-                <ButtonLink href={docUrl("api")} variant="secondary">
-                  Forwarding docs
-                  <IconArrowRight size={18} aria-hidden="true" />
-                </ButtonLink>
-              </div>
+              <Link className="more" href={docsUrl}>
+                Learn more <IconArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
             <Illustration caption="Illustration of a route with three ordered targets, one failing and two healthy">
               <RouteWindow />
@@ -200,20 +187,15 @@ export default function Home() {
 
           <div className="feature">
             <div className="feature__copy">
-              <h3 className="h2" style={{ fontSize: "1.7rem" }}>
-                Reach private receivers
-              </h3>
+              <h3 className="h2">Reach private receivers</h3>
               <p className="lead">
-                The Runner connects outbound from your network and picks up
-                events, so a receiver on localhost or a LAN needs no public
-                port. The Runner is not released yet.
+                The Runner connects out from your network and picks up events,
+                so a receiver on localhost or a LAN needs no public address.
+                The Runner is not released yet.
               </p>
-              <div className="actions">
-                <ButtonLink href={docUrl("runner")} variant="secondary">
-                  <IconPlugConnected size={18} aria-hidden="true" />
-                  Runner docs
-                </ButtonLink>
-              </div>
+              <Link className="more" href={docsUrl}>
+                Learn more <IconArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
             <Illustration caption="Illustration of the Runner delivery path from Payload Bay to a receiver on localhost">
               <RunnerWindow />
@@ -224,56 +206,25 @@ export default function Home() {
 
       <section className="section section--band" aria-labelledby="modes-title">
         <div className="container">
-          <p className="eyebrow">Hosted or self-hosted</p>
-          <h2 className="h2" id="modes-title">
-            Run it your way
-          </h2>
-          <div className="grid grid--2" style={{ marginTop: 40 }}>
-            <article className="panel">
-              <h3 className="h3">Hosted</h3>
-              <p>Use the managed instance at app.payloadbay.dev.</p>
-              <div className="actions" style={{ marginTop: 8 }}>
-                <ButtonLink href={appUrl}>Get started</ButtonLink>
-                <ButtonLink href="/pricing/" variant="tertiary">
-                  Pricing
-                </ButtonLink>
-              </div>
-            </article>
-            <article className="panel">
-              <h3 className="h3">Self-hosted</h3>
-              <p>Run the same software with Docker and PostgreSQL on your own server.</p>
-              <div className="actions" style={{ marginTop: 8 }}>
-                <ButtonLink href="/self-hosting/" variant="secondary">
-                  Self-host guide
-                </ButtonLink>
-                <ButtonLink href={sourceUrl} variant="tertiary">
-                  <IconBrandGithub size={18} aria-hidden="true" />
-                  View source
-                </ButtonLink>
-              </div>
-            </article>
+          <div className="section-head">
+            <h2 className="h2" id="modes-title">
+              Hosted or self-hosted
+            </h2>
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="oss-title">
-        <div className="container">
-          <div className="feature" style={{ alignItems: "start" }}>
+          <div className="split">
             <div>
-              <p className="eyebrow">Open source</p>
-              <h2 className="h2" id="oss-title">
-                Read the code, run it, change it
-              </h2>
+              <h3 className="h3">Hosted</h3>
+              <p>Sign in and start receiving events. Nothing to install.</p>
+              <Link className="more" href={appUrl}>
+                Get started <IconArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
-            <div className="prose">
-              <p style={{ marginTop: 0 }}>
-                Payload Bay is licensed under the GNU Affero General Public
-                License v3.0 (<code>AGPL-3.0-only</code>). Commercial use,
-                modification and resale are permitted under that license.{" "}
-                <Link className="text-link" href="/license/">
-                  License details
-                </Link>
-              </p>
+            <div>
+              <h3 className="h3">Self-hosted</h3>
+              <p>Run the same software on your own server, free and open source.</p>
+              <Link className="more" href="/self-hosting/">
+                Self-hosting guide <IconArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

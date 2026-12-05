@@ -59,9 +59,6 @@ export default function Brand() {
           <ButtonLink href={`${brandUrl}/blob/master/BRAND.md`} size="lg" variant="secondary">
             Brand guide
           </ButtonLink>
-          <ButtonLink href="/docs/brand-usage/" size="lg" variant="tertiary">
-            Brand usage notes
-          </ButtonLink>
         </div>
       </div>
 

@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { IconBrandGithub } from "@tabler/icons-react";
 import {
   appUrl,
   asset,
-  brandUrl,
   discussionsUrl,
-  orgUrl,
+  docsUrl,
   sourceUrl,
   tagline,
 } from "@/lib/site";
@@ -14,36 +12,24 @@ const groups = [
   {
     title: "Product",
     links: [
-      { label: "Sign in", href: appUrl },
+      { label: "Get started", href: appUrl },
       { label: "Pricing", href: "/pricing/" },
       { label: "Self-hosting", href: "/self-hosting/" },
-      { label: "Release policy", href: "/docs/releases/policy/" },
     ],
   },
   {
-    title: "Documentation",
+    title: "Resources",
     links: [
-      { label: "Documentation", href: "/docs/" },
-      { label: "API", href: "/docs/api/" },
-      { label: "Single-container deployment", href: "/docs/deployment/single-container/" },
-      { label: "Runner", href: "/docs/runner/" },
-    ],
-  },
-  {
-    title: "Project",
-    links: [
-      { label: "GitHub repository", href: sourceUrl },
-      { label: "GitHub organization", href: orgUrl },
+      { label: "Documentation", href: docsUrl },
+      { label: "GitHub", href: sourceUrl },
       { label: "Discussions", href: discussionsUrl },
-      { label: "Contributing", href: `${sourceUrl}/blob/master/CONTRIBUTING.md` },
     ],
   },
   {
-    title: "Legal and brand",
+    title: "Legal",
     links: [
       { label: "License", href: "/license/" },
       { label: "Brand", href: "/brand/" },
-      { label: "Brand guide", href: `${brandUrl}/blob/master/BRAND.md` },
       { label: "Security policy", href: "https://github.com/payloadbay/.github/security/policy" },
     ],
   },
@@ -58,10 +44,6 @@ export function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("assets/logo.svg")} alt="Payload Bay" width={150} height={34} />
             <p>{tagline}</p>
-            <a className="nav-link" href={sourceUrl} rel="noopener">
-              <IconBrandGithub size={18} aria-hidden="true" />
-              payloadbay/payloadbay
-            </a>
           </div>
           {groups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
@@ -83,11 +65,7 @@ export function Footer() {
           ))}
         </div>
         <p className="site-footer__legal">
-          The website is licensed AGPL-3.0-only. Brand assets come from the{" "}
-          <a href={brandUrl} rel="noopener">
-            brand repository
-          </a>
-          . Illustrations show example data.
+          Payload Bay is open source. Illustrations on this site show example data.
         </p>
       </div>
     </footer>

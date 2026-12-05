@@ -8,26 +8,32 @@ import { sourceUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "License",
   description:
-    "Payload Bay is licensed under AGPL-3.0-only. This page states what the repository records about licensing today.",
+    "Payload Bay is open source under the GNU Affero General Public License v3.0 (AGPL-3.0-only).",
   alternates: { canonical: "./" },
 };
+
+const facts = [
+  "Payload Bay is licensed AGPL-3.0-only with the unmodified license text.",
+  "Commercial use, modification and resale are permitted under that license.",
+  "Applications that only exchange webhooks with Payload Bay are not automatically covered by it.",
+  "Contributions are accepted under the same license.",
+  "Dependencies and fonts keep their own licenses.",
+];
 
 export default function License() {
   return (
     <>
       <div className="container page-head">
         <p className="eyebrow">License</p>
-        <h1 className="h1">Licensing, as the repository states it</h1>
+        <h1 className="h1">Open source under the AGPL</h1>
         <p className="lead">
-          This page repeats facts from the project repository. It is not legal
-          advice. The license text in the repository is the authority.
+          Payload Bay uses the GNU Affero General Public License v3.0. The
+          license text in the repository is the authority, and this page is not
+          legal advice.
         </p>
         <div className="actions">
           <ButtonLink href={`${sourceUrl}/blob/master/LICENSE`} size="lg">
-            Read the license text
-          </ButtonLink>
-          <ButtonLink href="/docs/licensing-decision/" size="lg" variant="secondary">
-            Licensing decision record
+            Read the license
           </ButtonLink>
           <ButtonLink href={sourceUrl} size="lg" variant="tertiary">
             <IconBrandGithub size={20} aria-hidden="true" />
@@ -36,50 +42,27 @@ export default function License() {
         </div>
       </div>
 
-      <section className="section section--tight">
+      <section className="section section--tight" aria-labelledby="facts-title">
         <div className="container prose">
-          <h2 className="h2">Current state</h2>
+          <h2 className="h2" id="facts-title" style={{ marginTop: 0 }}>
+            What the repository states
+          </h2>
           <ul>
-            <li>
-              Payload Bay, this website and the Runner are licensed{" "}
-              <code>AGPL-3.0-only</code> with the unmodified license text.
-            </li>
-            <li>
-              Commercial use, modification and resale are permitted under that
-              license.
-            </li>
-            <li>
-              Covered distributions must provide corresponding source. A
-              modified, network-served version must offer its corresponding
-              source to remote users, as section 13 requires.
-            </li>
-            <li>
-              Independently developed applications that only exchange webhooks
-              with Payload Bay are not automatically covered by its license.
-            </li>
-            <li>
-              Contributions are accepted under the same license. There is no
-              contributor license agreement.
-            </li>
-            <li>
-              Dependency, font and vendored-skill notices keep their original
-              licenses.
-            </li>
-            <li>
-              The brand assets and name have no separate trademark policy. See
-              the <Link className="text-link" href="/brand/">brand page</Link>.
-            </li>
-            <li>Donations are optional. No payment is required to use the software.</li>
+            {facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
           </ul>
-
-          <h2 className="h2">Open question</h2>
           <p>
-            The licensing decision record is marked open. It lists options and a recommendation, and records no final decision. The facts above describe the current state.
+            Logos and the name have no separate trademark policy yet. See the{" "}
+            <Link className="text-link" href="/brand/">
+              brand page
+            </Link>
+            .
           </p>
         </div>
       </section>
 
-      <CtaBand title="Use it under the AGPL" />
+      <CtaBand title="Use it, run it, change it" />
     </>
   );
 }

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IconBrandGithub, IconCheck, IconLogin2 } from "@tabler/icons-react";
+import { IconBrandGithub, IconLogin2 } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import { Faq, type FaqItem } from "@/components/faq";
-import { appUrl, discussionsUrl, sourceUrl } from "@/lib/site";
+import { PlanCard } from "@/components/plan-card";
+import { appUrl, discussionsUrl, docsUrl, sourceUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -23,9 +24,8 @@ const faq: FaqItem[] = [
     question: "Is self-hosting really free?",
     answer: (
       <>
-        Yes. The software is open source under <code>AGPL-3.0-only</code>, and
-        self-hosted usage has no default commercial quotas. You pay for your own
-        server, database and email. See the{" "}
+        Yes. The software is open source, and self-hosted usage has no default
+        commercial quotas. You pay for your own server. See the{" "}
         <Link className="text-link" href="/license/">
           license page
         </Link>
@@ -36,18 +36,17 @@ const faq: FaqItem[] = [
   {
     question: "What delivery guarantee does it give?",
     answer:
-      "At-least-once. A receiver can see the same event twice, so deduplicate on the delivery ID header.",
+      "At-least-once. In rare cases a receiver can see the same event twice, so make it handle repeats.",
   },
   {
     question: "Who can see my data in the hosted version?",
     answer: (
       <>
-        Instance administrators do not automatically see customer resources,
-        events or secrets. Access starts with an explicit grant. Details and
-        limits are in the{" "}
-        <Link className="text-link" href="/docs/permissions/">
-          permissions documentation
-        </Link>
+        Administrators of the hosted service do not automatically see your
+        events or secrets. Access needs an explicit grant. Details are in the{" "}
+        <a className="text-link" href={docsUrl} rel="noopener">
+          documentation
+        </a>
         .
       </>
     ),
@@ -83,78 +82,43 @@ export default function Pricing() {
           Plans
         </h2>
         <div className="container grid grid--2">
-          <article className="panel panel--accent" aria-labelledby="hosted-title">
-            <h3 className="h3" id="hosted-title">
-              Hosted
-            </h3>
-            <p>Use the managed instance at app.payloadbay.dev.</p>
-            <p className="price">
-              Pricing not announced yet
-              <br />
-              <small>No prices or plan limits published</small>
-            </p>
-            <ul className="check-list">
-              <li>
-                <IconCheck size={18} aria-hidden="true" />
-                Nothing to install or maintain
-              </li>
-              <li>
-                <IconCheck size={18} aria-hidden="true" />
-                Forwarding, failover, retries and replay
-              </li>
-              <li>
-                <IconCheck size={18} aria-hidden="true" />
-                Alpha status, no service level agreement
-              </li>
-            </ul>
-            <span className="panel__spacer" />
-            <div className="actions" style={{ marginTop: 8 }}>
-              <ButtonLink href={appUrl} size="lg">
-                <IconLogin2 size={20} aria-hidden="true" />
-                Get started
-              </ButtonLink>
-            </div>
-          </article>
-
-          <article className="panel" aria-labelledby="self-title">
-            <h3 className="h3" id="self-title">
-              Self-hosted
-            </h3>
-            <p>Run Payload Bay on your own Docker host with PostgreSQL.</p>
-            <p className="price">
-              Free
-              <br />
-              <small>Open source under AGPL-3.0-only</small>
-            </p>
-            <ul className="check-list">
-              <li>
-                <IconCheck size={18} aria-hidden="true" />
-                Single-container Docker setup
-              </li>
-              <li>
-                <IconCheck size={18} aria-hidden="true" />
-                No default commercial quotas
-              </li>
-              <li>
-                <IconCheck size={18} aria-hidden="true" />
-                You own the data, backups and updates
-              </li>
-              <li>
-                <IconCheck size={18} aria-hidden="true" />
-                Community help in GitHub Discussions
-              </li>
-            </ul>
-            <span className="panel__spacer" />
-            <div className="actions" style={{ marginTop: 8 }}>
-              <ButtonLink href="/self-hosting/" size="lg" variant="secondary">
-                Self-host guide
-              </ButtonLink>
-              <ButtonLink href={sourceUrl} size="lg" variant="tertiary">
-                <IconBrandGithub size={20} aria-hidden="true" />
-                View source on GitHub
-              </ButtonLink>
-            </div>
-          </article>
+          <PlanCard
+            highlighted
+            title="Hosted"
+            description="Use the managed instance at app.payloadbay.dev."
+            price="Pricing not announced yet"
+            note="No prices or plan limits are published."
+            features={[
+              "Nothing to install or maintain",
+              "Forwarding, failover, retries and replay",
+              "Alpha status, no service level agreement",
+            ]}
+          >
+            <ButtonLink href={appUrl} size="lg">
+              <IconLogin2 size={20} aria-hidden="true" />
+              Get started
+            </ButtonLink>
+          </PlanCard>
+          <PlanCard
+            title="Self-hosted"
+            description="Run Payload Bay on your own server."
+            price="Free"
+            note="Open source. You pay for your own server."
+            features={[
+              "The same software as the hosted version",
+              "No default commercial quotas",
+              "You own your data, backups and updates",
+              "Community help in GitHub Discussions",
+            ]}
+          >
+            <ButtonLink href="/self-hosting/" size="lg" variant="secondary">
+              Self-host guide
+            </ButtonLink>
+            <ButtonLink href={sourceUrl} size="lg" variant="tertiary">
+              <IconBrandGithub size={20} aria-hidden="true" />
+              View source
+            </ButtonLink>
+          </PlanCard>
         </div>
       </section>
 
@@ -178,7 +142,7 @@ export default function Pricing() {
                 <tr>
                   <th scope="row">Price</th>
                   <td>Not announced yet</td>
-                  <td>Free. You pay for your own infrastructure.</td>
+                  <td>Free. You pay for your own server.</td>
                 </tr>
                 <tr>
                   <th scope="row">Who runs it</th>
@@ -187,44 +151,25 @@ export default function Pricing() {
                 </tr>
                 <tr>
                   <th scope="row">Updates</th>
-                  <td>Applied by the project</td>
-                  <td>
-                    You pull new versions. A schema change needs a backup and a
-                    reviewed migration.
-                  </td>
+                  <td>Applied for you</td>
+                  <td>You apply new versions yourself</td>
                 </tr>
                 <tr>
-                  <th scope="row">Instance owner access</th>
+                  <th scope="row">Your data</th>
                   <td>
-                    Stops at the platform boundary. Instance administration
-                    alone gives no view of customer resources, events or
-                    secrets.
+                    Administrators of the hosted service do not automatically
+                    see your events or secrets.
                   </td>
-                  <td>
-                    The instance owner operates the whole installation and can
-                    manage every organization, workspace and project.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Scripts</th>
-                  <td>Not documented</td>
-                  <td>Need the full installation with the executor, not the single container</td>
+                  <td>You run the server, so you control access to everything.</td>
                 </tr>
                 <tr>
                   <th scope="row">Support</th>
                   <td>Alpha. No service level agreement.</td>
-                  <td>Community support in GitHub Discussions</td>
+                  <td>Community help in GitHub Discussions</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="lead" style={{ fontSize: "0.95rem" }}>
-            Instance owner access follows the deployment modes in the{" "}
-            <Link className="text-link" href="/docs/permissions/">
-              permissions documentation
-            </Link>
-            .
-          </p>
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
-import { appUrl } from "@/lib/site";
+import { appUrl, docsUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -22,7 +22,7 @@ export default function NotFound() {
           <IconArrowLeft size={20} aria-hidden="true" />
           Back to the home page
         </ButtonLink>
-        <ButtonLink href="/docs/" size="lg" variant="secondary">
+        <ButtonLink href={docsUrl} size="lg" variant="secondary">
           Documentation
         </ButtonLink>
         <ButtonLink href={appUrl} size="lg" variant="tertiary">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { IconBrandGithub, IconMenu2, IconX } from "@tabler/icons-react";
 import { Button } from "@heroui/react";
-import { ButtonLink } from "./button-link";
+import { ButtonLink, isExternal } from "./button-link";
 import { appUrl, asset, navigation, sourceUrl } from "@/lib/site";
 
 export function Header() {
@@ -43,11 +43,17 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="site-header__nav">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href} className="nav-link">
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) =>
+            isExternal(item.href) ? (
+              <a key={item.href} href={item.href} className="nav-link" rel="noopener">
+                {item.label}
+              </a>
+            ) : (
+              <Link key={item.href} href={item.href} className="nav-link">
+                {item.label}
+              </Link>
+            ),
+          )}
           <a className="nav-link" href={sourceUrl} rel="noopener">
             <IconBrandGithub size={18} aria-hidden="true" />
             GitHub
@@ -80,17 +86,23 @@ export function Header() {
         hidden={!open}
       >
         <nav aria-label="Mobile" className="container mobile-menu__list">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href} className="nav-link" onClick={() => setOpen(false)}>
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) =>
+            isExternal(item.href) ? (
+              <a key={item.href} href={item.href} className="nav-link" rel="noopener">
+                {item.label}
+              </a>
+            ) : (
+              <Link key={item.href} href={item.href} className="nav-link" onClick={() => setOpen(false)}>
+                {item.label}
+              </Link>
+            ),
+          )}
           <a className="nav-link" href={sourceUrl} rel="noopener">
             <IconBrandGithub size={18} aria-hidden="true" />
             GitHub
           </a>
           <ButtonLink href={appUrl} size="lg" className="w-full">
-            Sign in or get started
+            Get started
           </ButtonLink>
         </nav>
       </div>
