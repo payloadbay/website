@@ -23,8 +23,7 @@ Optional IPv6 root AAAA records:
 `2606:50c0:8000::153`, `2606:50c0:8001::153`,
 `2606:50c0:8002::153`, `2606:50c0:8003::153`.
 
-Keep app.payloadbay.dev and payloadbay.cloud.thedannicraft.de pointed at the
-application server; the website DNS change must not affect them.
+Keep app.payloadbay.dev pointed at the application server; the website DNS change must not affect them.
 
 After DNS propagates:
 
