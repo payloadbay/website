@@ -1,9 +1,8 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
+import { basePath as prefix } from "../src/lib/site.ts";
 
 const root = "dist";
-const site = new URL(process.env.SITE_URL ?? "https://payloadbay.github.io/website/");
-const prefix = site.pathname.replace(/\/$/, "");
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",

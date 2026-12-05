@@ -1,12 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { basePath as prefix } from "../src/lib/site.ts";
 
 const out = "dist";
-const site = new URL(
-  process.env.SITE_URL ?? "https://payloadbay.github.io/website/",
-);
-const prefix = site.pathname.replace(/\/$/, "");
 const pages = [
   "index.html",
   "features/index.html",

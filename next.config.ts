@@ -1,9 +1,5 @@
 import type { NextConfig } from "next";
-
-const site = new URL(
-  process.env.SITE_URL ?? "https://payloadbay.github.io/website/",
-);
-const basePath = site.pathname.replace(/\/$/, "");
+import { basePath } from "./src/lib/site";
 
 const config: NextConfig = {
   output: "export",

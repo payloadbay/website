@@ -20,7 +20,7 @@ Bun 1.3.14:
 
 ```sh
 bun install --frozen-lockfile
-bun run dev        # http://localhost:4174/website/
+bun run dev        # http://localhost:4174/
 bun run build      # static export to dist/
 bun run check      # typecheck and checks on the exported files
 bun run preview    # serve dist/ on port 4174
@@ -30,7 +30,7 @@ bun run og         # regenerate public/assets/social.png (needs Playwright, see 
 ## Content and brand
 
 Product behavior comes from `payloadbay/payloadbay`. Do not advertise planned
-runners, paid plans, prices, or enterprise licenses as shipped. Pricing is shown
+paid plans, prices, or enterprise licenses as shipped. Pricing is shown
 as coming soon until the maintainer publishes it.
 
 Mockups in `src/components/mockups.tsx` use example data (`example.test` hosts).

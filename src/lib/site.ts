@@ -1,6 +1,7 @@
-export const siteUrl = new URL(
-  process.env.SITE_URL ?? "https://payloadbay.github.io/website/",
-);
+/* The public site lives at the domain root. Set SITE_URL only to build for
+   another origin; its path becomes the Next.js basePath. */
+export const defaultSiteUrl = "https://payloadbay.dev/";
+export const siteUrl = new URL(process.env.SITE_URL ?? defaultSiteUrl);
 export const basePath = siteUrl.pathname.replace(/\/$/, "");
 export const asset = (path: string) => `${basePath}/${path.replace(/^\//, "")}`;
 
@@ -10,6 +11,11 @@ export const sourceUrl = "https://github.com/payloadbay/payloadbay";
 export const docsUrl = "https://docs.payloadbay.dev";
 export const selfHostUrl = `${docsUrl}/self-hosting`;
 export const installUrl = `${docsUrl}/self-hosting/installation`;
+export const getStartedUrl = `${docsUrl}/get-started`;
+export const replayDocsUrl = `${docsUrl}/using/api#versions-replay-and-filters`;
+export const failoverDocsUrl = `${docsUrl}/using/api#forwarding-to-healthy-targets`;
+export const runnerDocsUrl = `${docsUrl}/runner/overview`;
+export const permissionsDocsUrl = `${docsUrl}/using/permissions`;
 export const brandUrl = "https://github.com/payloadbay/brand";
 export const discussionsUrl = "https://github.com/orgs/payloadbay/discussions";
 export const runnerUrl = "https://github.com/payloadbay/runner";
