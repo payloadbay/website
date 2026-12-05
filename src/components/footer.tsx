@@ -14,7 +14,9 @@ const groups = [
     title: "Product",
     links: [
       { label: "Get started", href: appUrl },
+      { label: "Features", href: "/features/" },
       { label: "Pricing", href: "/pricing/" },
+      { label: "FAQ", href: "/faq/" },
       { label: "Self-hosting", href: selfHostUrl },
     ],
   },

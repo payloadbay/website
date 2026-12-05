@@ -19,8 +19,14 @@ describe("demo", () => {
     expect(outcome(current(s))).toBe("Receiver unavailable, retrying in 30 s");
   });
 
-  test("replay adds a successful attempt when the receiver is online", () => {
-    const s = replay(initialState());
+  test("starts with the receiver offline, matching the retrying event", () => {
+    const s = initialState();
+    expect(s.receiverOffline).toBe(true);
+    expect(isDelivered(current(s))).toBe(false);
+  });
+
+  test("replay adds a successful attempt once the receiver is online", () => {
+    const s = replay(toggleReceiver(initialState()));
     const e = current(s);
     expect(e.attempts).toHaveLength(2);
     expect(e.attempts[1].status).toBe(200);
@@ -29,8 +35,7 @@ describe("demo", () => {
   });
 
   test("replay fails and finally gives up while the receiver is offline", () => {
-    let s = toggleReceiver(initialState());
-    s = replay(replay(s));
+    const s = replay(replay(initialState()));
     const e = current(s);
     expect(e.attempts.map((a) => a.status)).toEqual([503, 503, 503]);
     expect(isFailed(e)).toBe(true);

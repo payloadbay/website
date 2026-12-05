@@ -123,7 +123,8 @@ export function initialState(): DemoState {
       },
     ],
     selected: "evt_1003",
-    receiverOffline: false,
+    /* Matches the selected event, which is retrying because its receiver is down. */
+    receiverOffline: true,
     seq: 1005,
     seconds: START_SECONDS,
     message: "",

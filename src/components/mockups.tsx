@@ -8,6 +8,7 @@ import {
   IconCircleX,
   IconPlayerPlay,
   IconRoute,
+  IconUser,
 } from "@tabler/icons-react";
 
 type Tone = "success" | "warning" | "danger" | "default";
@@ -268,6 +269,109 @@ export function RunnerWindow() {
           <IconRoute size={16} />
           No inbound port is opened on your network.
         </p>
+      </div>
+    </Window>
+  );
+}
+
+const sources = [
+  { name: "Payments provider", url: "/r/payments", rule: "Failover", count: "3 targets" },
+  { name: "Billing", url: "/r/billing", rule: "Failover", count: "2 targets" },
+  { name: "Shop", url: "/r/shop", rule: "Broadcast", count: "2 targets" },
+];
+
+export function SourcesWindow() {
+  return (
+    <Window title="Sources">
+      <div className="mock__detail">
+        <div className="mock__heading mock__heading--small">One stable URL per source</div>
+        <ul className="mock__attempts">
+          {sources.map((source) => (
+            <li key={source.url}>
+              <IconRoute size={18} className="mock__ok" />
+              <span>
+                <strong>{source.name}</strong>
+                <br />
+                <span className="mock__muted">in.example.test{source.url}</span>
+              </span>
+              <Status tone="default">{source.rule}</Status>
+              <span className="mock__muted">{source.count}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mock__note">
+          <IconCircleCheck size={16} />
+          The provider gets an answer as soon as the request is stored.
+        </p>
+      </div>
+    </Window>
+  );
+}
+
+const groups = [
+  { name: "Primary", members: "api.example.test, backup.example.test", tone: "success" as const, label: "Healthy" },
+  { name: "Local development", members: "Laptop (Runner)", tone: "success" as const, label: "Connected" },
+  { name: "Staging", members: "staging.example.test", tone: "warning" as const, label: "Degraded" },
+];
+
+export function GroupsWindow() {
+  return (
+    <Window title="Target groups">
+      <div className="mock__detail">
+        <div className="mock__heading mock__heading--small">Groups of targets</div>
+        <ol className="mock__targets">
+          {groups.map((group, index) => (
+            <li key={group.name} data-state={group.tone}>
+              <span className="mock__num">{index + 1}</span>
+              <span className="mock__host">
+                {group.name}
+                <br />
+                <span className="mock__muted">{group.members}</span>
+              </span>
+              <Status tone={group.tone}>{group.label}</Status>
+            </li>
+          ))}
+        </ol>
+        <p className="mock__note">
+          <IconRoute size={16} />
+          A group can mix public URLs and Runner targets.
+        </p>
+      </div>
+    </Window>
+  );
+}
+
+const members = [
+  { name: "Alex Example", role: "Owner" },
+  { name: "Sam Example", role: "Admin" },
+  { name: "Robin Example", role: "Member" },
+];
+
+export function TeamWindow() {
+  return (
+    <Window title="Team">
+      <div className="mock__detail">
+        <div className="mock__row">
+          <div>
+            <div className="mock__heading">Example team</div>
+            <span className="mock__muted">2 projects, 3 members</span>
+          </div>
+          <Status tone="default">Projects</Status>
+        </div>
+        <div className="mock__tabs">
+          <span data-active="true">Members</span>
+          <span>Projects</span>
+          <span>Invitations</span>
+        </div>
+        <ul className="mock__attempts">
+          {members.map((member) => (
+            <li key={member.name}>
+              <IconUser size={18} className="mock__ok" />
+              <span>{member.name}</span>
+              <Status tone="default">{member.role}</Status>
+            </li>
+          ))}
+        </ul>
       </div>
     </Window>
   );

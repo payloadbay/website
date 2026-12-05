@@ -9,7 +9,9 @@ const site = new URL(
 const prefix = site.pathname.replace(/\/$/, "");
 const pages = [
   "index.html",
+  "features/index.html",
   "pricing/index.html",
+  "faq/index.html",
   "license/index.html",
   "brand/index.html",
   "404.html",

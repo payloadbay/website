@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
+import { pagePaths } from "@/lib/pages";
 import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const paths = ["", "pricing/", "license/", "brand/"];
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: new URL(path, siteUrl).href }));
+  return pagePaths.map((path) => ({ url: new URL(path, siteUrl).href }));
 }
