@@ -1,20 +1,40 @@
-import { resolve, sep } from "node:path";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { extname, join, normalize } from "node:path";
+import { basePath as prefix } from "../src/lib/site.ts";
 
-const root = resolve("dist");
+const root = "dist";
+const types = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".woff2": "font/woff2",
+  ".txt": "text/plain",
+  ".xml": "application/xml",
+  ".json": "application/json",
+};
+
 Bun.serve({
-  port: 4174,
-  async fetch(request) {
-    const pathname = decodeURIComponent(new URL(request.url).pathname);
-    const path = resolve(
-      root,
-      `.${pathname === "/" ? "/index.html" : pathname}`,
-    );
-    if (!path.startsWith(root + sep))
-      return new Response("Not found", { status: 404 });
-    const file = Bun.file(path);
-    if (!(await file.exists()))
-      return new Response("Not found", { status: 404 });
-    return new Response(file);
+  port: Number(process.env.PORT ?? 4174),
+  fetch(request) {
+    const path = decodeURIComponent(new URL(request.url).pathname);
+    if (prefix && !path.startsWith(prefix + "/")) {
+      return Response.redirect(new URL(prefix + "/", request.url), 302);
+    }
+    let file = normalize(join(root, path.slice(prefix.length)));
+    if (!file.startsWith(root)) return new Response("Forbidden", { status: 403 });
+    if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+    if (!existsSync(file)) {
+      return new Response(readFileSync(join(root, "404.html")), {
+        status: 404,
+        headers: { "content-type": types[".html"] },
+      });
+    }
+    return new Response(readFileSync(file), {
+      headers: { "content-type": types[extname(file)] ?? "application/octet-stream" },
+    });
   },
 });
-console.log("Website preview: http://localhost:4174");
+console.log(`Preview at http://localhost:${process.env.PORT ?? 4174}${prefix}/`);
