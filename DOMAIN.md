@@ -23,12 +23,12 @@ Optional IPv6 root AAAA records:
 `2606:50c0:8000::153`, `2606:50c0:8001::153`,
 `2606:50c0:8002::153`, `2606:50c0:8003::153`.
 
-Keep app.payloadbay.dev and payloadbay.cloud.thedannicraft.de pointed at the
-application server; the website DNS change must not affect them.
+Keep app.payloadbay.dev pointed at the application server; the website DNS change must not affect them.
 
 After DNS propagates:
 
-1. Set workflow `SITE_URL` to `https://payloadbay.dev/` and rebuild.
+1. Set workflow `SITE_URL` to `https://payloadbay.dev/` and rebuild. The Next.js
+   `basePath`, canonical URLs, sitemap and social image URLs follow it.
 2. Enable Enforce HTTPS once GitHub issues the certificate.
 3. Verify the root site, www redirect, assets and canonical/social links.
 
