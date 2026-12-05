@@ -1,6 +1,6 @@
-import { IconBrandGithub, IconLogin2 } from "@tabler/icons-react";
+import { IconLogin2, IconServer } from "@tabler/icons-react";
 import { ButtonLink } from "./button-link";
-import { appUrl, selfHostUrl, sourceUrl } from "@/lib/site";
+import { appUrl, selfHostUrl } from "@/lib/site";
 
 export function CtaBand({
   title = "Send your first webhook",
@@ -23,11 +23,8 @@ export function CtaBand({
               Get started
             </ButtonLink>
             <ButtonLink href={selfHostUrl} size="lg" variant="secondary">
-              Self-host guide
-            </ButtonLink>
-            <ButtonLink href={sourceUrl} size="lg" variant="tertiary">
-              <IconBrandGithub size={20} aria-hidden="true" />
-              View source
+              <IconServer size={20} aria-hidden="true" />
+              Self-hosting guide
             </ButtonLink>
           </div>
         </div>

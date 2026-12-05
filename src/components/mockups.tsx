@@ -323,9 +323,8 @@ export function GroupsWindow() {
           {groups.map((group, index) => (
             <li key={group.name} data-state={group.tone}>
               <span className="mock__num">{index + 1}</span>
-              <span className="mock__host">
-                {group.name}
-                <br />
+              <span className="mock__host mock__host--stack">
+                <span>{group.name}</span>
                 <span className="mock__muted">{group.members}</span>
               </span>
               <Status tone={group.tone}>{group.label}</Status>

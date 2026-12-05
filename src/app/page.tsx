@@ -1,17 +1,19 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import {
-  IconArrowRight,
-  IconBrandGithub,
   IconBroadcast,
+  IconCloud,
   IconCode,
   IconDatabase,
   IconLogin2,
+  IconMessageCircle,
   IconRepeat,
   IconRoute,
+  IconServer,
   IconWebhook,
 } from "@tabler/icons-react";
 import { AlphaChip } from "@/components/alpha-chip";
 import { ButtonLink } from "@/components/button-link";
+import { FeatureCard, OptionCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { Demo } from "@/components/demo";
 import {
@@ -21,7 +23,18 @@ import {
   RouteWindow,
   RunnerWindow,
 } from "@/components/mockups";
-import { appUrl, docsUrl, selfHostUrl, sourceUrl } from "@/lib/site";
+import {
+  appUrl,
+  discussionsUrl,
+  failoverDocsUrl,
+  replayDocsUrl,
+  runnerDocsUrl,
+  selfHostUrl,
+} from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "./" },
+};
 
 const capabilities = [
   {
@@ -68,9 +81,9 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container">
           <div className="hero__copy">
-            <p className="eyebrow">
+            <p className="eyebrow eyebrow--hero">
               <AlphaChip />
-              Open source webhook gateway
+              <span>Open source webhook gateway</span>
             </p>
             <h1 className="h1" id="hero-title">
               A safe landing place for every event
@@ -85,12 +98,9 @@ export default function Home() {
                 <IconLogin2 size={20} aria-hidden="true" />
                 Get started
               </ButtonLink>
-              <ButtonLink href={docsUrl} size="lg" variant="secondary">
-                Read the docs
-              </ButtonLink>
-              <ButtonLink href={sourceUrl} size="lg" variant="tertiary">
-                <IconBrandGithub size={20} aria-hidden="true" />
-                GitHub
+              <ButtonLink href={selfHostUrl} size="lg" variant="secondary">
+                <IconServer size={20} aria-hidden="true" />
+                Self-host
               </ButtonLink>
             </div>
           </div>
@@ -105,8 +115,12 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <h2 className="h2" id="what-title">
-              Everything between the provider and your application
+              From the first request to the last retry
             </h2>
+            <p className="lead">
+              Payload Bay sits between your providers and your application and
+              takes care of everything in between.
+            </p>
           </div>
           <ul className="traits">
             {capabilities.map((item) => (
@@ -120,7 +134,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--band" id="how-it-works" aria-labelledby="how-title">
+      <section className="section" id="how-it-works" aria-labelledby="how-title">
         <div className="container">
           <div className="section-head">
             <h2 className="h2" id="how-title">
@@ -143,108 +157,119 @@ export default function Home() {
 
       <section className="section" id="features" aria-labelledby="features-title">
         <div className="container">
-          <h2 className="sr-only" id="features-title">
-            Features in detail
-          </h2>
-
-          <div className="feature">
-            <div className="feature__copy">
-              <h3 className="h2">See every request and attempt</h3>
-              <p className="lead">
-                Read the stored request, check which target answered, and
-                replay the event once the receiver is fixed.
-              </p>
-              <Link className="more" href={docsUrl}>
-                Learn more <IconArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-            <Illustration caption="Illustration of an event inspector with a failed attempt, a successful attempt and a replay button">
-              <InspectorWindow />
-            </Illustration>
+          <div className="section-head">
+            <h2 className="h2" id="features-title">
+              Every delivery in view
+            </h2>
+            <p className="lead">
+              See what arrived, where it went and what happened, from your
+              desk or your phone.
+            </p>
           </div>
-
-          <div className="feature feature--flip">
-            <div className="feature__copy">
-              <h3 className="h2">Fail over between targets</h3>
-              <p className="lead">
-                Order your targets by priority. A failing target is skipped
-                until it recovers. Switch to broadcast to reach all of them.
-              </p>
-              <Link className="more" href={docsUrl}>
-                Learn more <IconArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-            <Illustration caption="Illustration of a route with three ordered targets, one failing and two healthy">
-              <RouteWindow />
-            </Illustration>
-          </div>
-
-          <div className="feature">
-            <div className="feature__copy">
-              <h3 className="h2">Reach private receivers</h3>
-              <p className="lead">
-                The Runner connects out from your network and picks up events,
-                so a receiver on localhost or a LAN needs no public address.
-                The Runner is not released yet.
-              </p>
-              <Link className="more" href={docsUrl}>
-                Learn more <IconArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-            <Illustration caption="Illustration of the Runner delivery path from Payload Bay to a receiver on localhost">
-              <RunnerWindow />
-            </Illustration>
-          </div>
-
-          <div className="feature feature--flip">
-            <div className="feature__copy">
-              <h3 className="h2">Check events from your phone</h3>
-              <p className="lead">
-                Open an event, see which attempts failed and replay it
-                wherever you are.
-              </p>
-            </div>
-            <div className="feature__phone">
-              <Illustration caption="Illustration of an event card on a phone with failed attempts and a replay button">
+          <div className="feature-grid">
+            <FeatureCard
+              title="See every request and attempt"
+              text="Read the stored request, check which target answered, and replay the event once the receiver is fixed."
+              link={{ href: replayDocsUrl, label: "How replay works" }}
+            >
+              <Illustration caption="Illustration of an event inspector with a failed attempt, a successful attempt and a replay button">
+                <InspectorWindow />
+              </Illustration>
+            </FeatureCard>
+            <FeatureCard
+              title="Fail over between targets"
+              text="Order your targets by priority. A failing target is skipped until it recovers. Switch to broadcast to reach all of them."
+              link={{ href: failoverDocsUrl, label: "How failover works" }}
+            >
+              <Illustration caption="Illustration of a route with three ordered targets, one failing and two healthy">
+                <RouteWindow />
+              </Illustration>
+            </FeatureCard>
+            <FeatureCard
+              title="Reach private receivers"
+              text="The Runner connects out from your network and picks up events, so a receiver on localhost or a LAN needs no public address."
+              link={{ href: runnerDocsUrl, label: "How the Runner works" }}
+            >
+              <Illustration caption="Illustration of the Runner delivery path from Payload Bay to a receiver on localhost">
+                <RunnerWindow />
+              </Illustration>
+            </FeatureCard>
+            <FeatureCard
+              title="Check events from your phone"
+              text="The app works on small screens. Open an event, see which attempts failed and replay it wherever you are."
+              link={{ href: appUrl, label: "Open the app" }}
+            >
+              <Illustration
+                className="feature-card__phone"
+                caption="Illustration of an event card on a phone with failed attempts and a replay button"
+              >
                 <PhoneCard />
               </Illustration>
-            </div>
+            </FeatureCard>
           </div>
         </div>
       </section>
 
-      <section className="section section--band" aria-labelledby="modes-title">
+      <section className="section" id="hosting" aria-labelledby="modes-title">
         <div className="container">
           <div className="section-head">
             <h2 className="h2" id="modes-title">
               Hosted or self-hosted
             </h2>
-            <p className="lead">The same open source software, your choice of where it runs.</p>
+            <p className="lead">
+              The same open source software, your choice of where it runs.
+            </p>
           </div>
-          <div className="split">
-            <div>
-              <h3 className="h3">Hosted</h3>
-              <p>
-                Sign in and start receiving events. Nothing to install.
-                Pricing is coming soon.
-              </p>
-              <Link className="more" href={appUrl}>
-                Get started <IconArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-            <div>
-              <h3 className="h3">Self-hosted</h3>
-              <p>
-                Free and open source under the AGPL. Run it on your own server
-                and keep your data with you.
-              </p>
-              <Link className="more" href={selfHostUrl}>
-                Self-hosting guide <IconArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link className="more" href="/license/">
-                License <IconArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
+          <div className="option-grid">
+            <OptionCard
+              icon={<IconCloud size={20} aria-hidden="true" />}
+              label={
+                <>
+                  Hosted <AlphaChip />
+                </>
+              }
+              title="Let us run it"
+              text="Nothing to install or operate. Access is by invitation while the hosted service is in alpha."
+              points={[
+                "The same Payload Bay you can run yourself",
+                "Feedback goes straight to the maintainers",
+                "Pricing is coming soon",
+              ]}
+              actions={
+                <>
+                  <ButtonLink href={appUrl}>
+                    <IconLogin2 size={18} aria-hidden="true" />
+                    Sign in
+                  </ButtonLink>
+                  <ButtonLink href={discussionsUrl} variant="secondary">
+                    <IconMessageCircle size={18} aria-hidden="true" />
+                    Ask for access
+                  </ButtonLink>
+                </>
+              }
+            />
+            <OptionCard
+              icon={<IconServer size={20} aria-hidden="true" />}
+              label="Self-hosted"
+              title="Run it yourself"
+              text="Free and open source under the AGPL. Run it on your own server and keep your data with you."
+              points={[
+                "No license fee and no usage limits from us",
+                "Your server, your data, your backups",
+                "A step by step installation guide",
+              ]}
+              actions={
+                <>
+                  <ButtonLink href={selfHostUrl}>
+                    <IconServer size={18} aria-hidden="true" />
+                    Self-hosting guide
+                  </ButtonLink>
+                  <ButtonLink href="/license/" variant="secondary">
+                    License
+                  </ButtonLink>
+                </>
+              }
+            />
           </div>
         </div>
       </section>

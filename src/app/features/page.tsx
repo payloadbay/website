@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { IconArrowRight, IconCheck } from "@tabler/icons-react";
+import { IconArrowRight, IconBook, IconCheck, IconServer } from "@tabler/icons-react";
+import { ButtonLink } from "@/components/button-link";
+import { StepsCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import {
   GroupsWindow,
@@ -12,7 +14,15 @@ import {
   SourcesWindow,
   TeamWindow,
 } from "@/components/mockups";
-import { docsUrl, installUrl, selfHostUrl } from "@/lib/site";
+import {
+  docsUrl,
+  failoverDocsUrl,
+  getStartedUrl,
+  installUrl,
+  permissionsDocsUrl,
+  runnerDocsUrl,
+  selfHostUrl,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Features",
@@ -44,6 +54,7 @@ const groups: Group[] = [
     ],
     caption: "Illustration of sources, each with its own URL and routing rule, and a route with three ordered targets",
     visuals: [<SourcesWindow key="s" />, <RouteWindow key="r" />],
+    link: { href: failoverDocsUrl, label: "How failover works" },
   },
   {
     id: "attempts",
@@ -67,10 +78,11 @@ const groups: Group[] = [
       "Target groups that can mix public URLs and Runner targets",
       "The Runner connects out from your network, so no inbound port is opened",
       "Deliver to localhost or a private network without a tunnel",
-      "The Runner is not released yet",
+      "A Runner target counts as healthy while its Runner is connected",
     ],
     caption: "Illustration of target groups and the Runner delivery path to a receiver on localhost",
     visuals: [<GroupsWindow key="g" />, <RunnerWindow key="u" />],
+    link: { href: runnerDocsUrl, label: "How the Runner works" },
   },
   {
     id: "team",
@@ -83,6 +95,7 @@ const groups: Group[] = [
     ],
     caption: "Illustration of a team page listing members and their roles",
     visuals: [<TeamWindow key="t" />],
+    link: { href: permissionsDocsUrl, label: "Roles and permissions" },
   },
 ];
 
@@ -148,26 +161,49 @@ export default function Features() {
         ))}
       </div>
 
-      <section className="section section--band" id="self-hosting" aria-labelledby="self-title">
-        <div className="container">
-          <div className="section-head">
+      <section className="section" id="self-hosting" aria-labelledby="self-title">
+        <div className="container split-panel">
+          <div>
+            <p className="eyebrow">Self-hosting</p>
             <h2 className="h2" id="self-title">
               Run it yourself
             </h2>
             <p className="lead">
-              Payload Bay is open source and the same software runs hosted and
-              self-hosted. The documentation covers installation and operation.
+              Payload Bay is open source, and the same software runs hosted and
+              self-hosted. Install it on your own server with Docker and keep
+              every event with you.
             </p>
+            <div className="actions">
+              <ButtonLink href={selfHostUrl}>
+                <IconServer size={18} aria-hidden="true" />
+                Self-hosting guide
+              </ButtonLink>
+              <ButtonLink href={docsUrl} variant="secondary">
+                <IconBook size={18} aria-hidden="true" />
+                Documentation
+              </ButtonLink>
+            </div>
           </div>
-          <Link className="more" href={selfHostUrl}>
-            Self-hosting guide <IconArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <Link className="more" href={installUrl}>
-            Installation <IconArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <Link className="more" href={docsUrl}>
-            Documentation <IconArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <StepsCard
+            title="From install to first event"
+            steps={[
+              {
+                title: "Install with Docker",
+                text: "Start Payload Bay and its database on your server.",
+                href: installUrl,
+              },
+              {
+                title: "Create the first owner",
+                text: "Set up the account that manages your instance.",
+                href: `${getStartedUrl}#create-the-first-owner`,
+              },
+              {
+                title: "Send your first webhook",
+                text: "Add a source, point a provider at it and watch the event arrive.",
+                href: `${getStartedUrl}#send-your-first-webhook`,
+              },
+            ]}
+          />
         </div>
       </section>
 

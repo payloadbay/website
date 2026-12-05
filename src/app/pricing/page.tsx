@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { IconBrandGithub, IconClockHour4, IconLogin2 } from "@tabler/icons-react";
+import { IconClockHour4, IconLogin2 } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
-import { appUrl, selfHostUrl, sourceUrl } from "@/lib/site";
+import { appUrl, selfHostUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -22,20 +22,16 @@ export default function Pricing() {
           Pricing is coming soon
         </h1>
         <p className="lead">
-          Payment and commercial licensing are not set up yet. Until then you
-          can try the hosted app, or run Payload Bay yourself.
+          Payment and commercial licensing are not set up yet. Until then the
+          hosted app is open by invitation, and self-hosting is free.
         </p>
         <div className="actions">
           <ButtonLink href={appUrl} size="lg">
             <IconLogin2 size={20} aria-hidden="true" />
-            Open the hosted app
+            Sign in
           </ButtonLink>
           <ButtonLink href={selfHostUrl} size="lg" variant="secondary">
             Self-hosting guide
-          </ButtonLink>
-          <ButtonLink href={sourceUrl} size="lg" variant="tertiary">
-            <IconBrandGithub size={20} aria-hidden="true" />
-            View source
           </ButtonLink>
         </div>
       </div>
