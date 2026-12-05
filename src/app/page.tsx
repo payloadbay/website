@@ -13,15 +13,15 @@ import {
 import { AlphaChip } from "@/components/alpha-chip";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
+import { Demo } from "@/components/demo";
 import {
-  EventsListWindow,
   Illustration,
   InspectorWindow,
   PhoneCard,
   RouteWindow,
   RunnerWindow,
 } from "@/components/mockups";
-import { appUrl, docsUrl, sourceUrl } from "@/lib/site";
+import { appUrl, docsUrl, selfHostUrl, sourceUrl } from "@/lib/site";
 
 const capabilities = [
   {
@@ -95,9 +95,8 @@ export default function Home() {
             </div>
           </div>
           <div className="hero__shot">
-            <Illustration caption="Illustration of an event list with delivery statuses and example data">
-              <EventsListWindow />
-            </Illustration>
+            <Demo />
+            <p className="demo__note">Example data. Try the buttons.</p>
           </div>
         </div>
       </section>
@@ -239,7 +238,7 @@ export default function Home() {
                 Free and open source under the AGPL. Run it on your own server
                 and keep your data with you.
               </p>
-              <Link className="more" href="/self-hosting/">
+              <Link className="more" href={selfHostUrl}>
                 Self-hosting guide <IconArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link className="more" href="/license/">

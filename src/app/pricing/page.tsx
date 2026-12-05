@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import { Faq, type FaqItem } from "@/components/faq";
 import { PlanCard } from "@/components/plan-card";
-import { appUrl, discussionsUrl, docsUrl, sourceUrl } from "@/lib/site";
+import { appUrl, discussionsUrl, docsUrl, selfHostUrl, sourceUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -110,7 +110,7 @@ export default function Pricing() {
               "Community help in GitHub Discussions",
             ]}
           >
-            <ButtonLink href="/self-hosting/" size="lg" variant="secondary">
+            <ButtonLink href={selfHostUrl} size="lg" variant="secondary">
               Self-host guide
             </ButtonLink>
             <ButtonLink href={sourceUrl} size="lg" variant="tertiary">

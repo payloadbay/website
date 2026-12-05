@@ -4,6 +4,7 @@ import {
   asset,
   discussionsUrl,
   docsUrl,
+  selfHostUrl,
   sourceUrl,
   tagline,
 } from "@/lib/site";
@@ -14,7 +15,7 @@ const groups = [
     links: [
       { label: "Get started", href: appUrl },
       { label: "Pricing", href: "/pricing/" },
-      { label: "Self-hosting", href: "/self-hosting/" },
+      { label: "Self-hosting", href: selfHostUrl },
     ],
   },
   {

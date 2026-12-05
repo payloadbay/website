@@ -8,6 +8,7 @@ export const appUrl = "https://app.payloadbay.dev";
 export const orgUrl = "https://github.com/payloadbay";
 export const sourceUrl = "https://github.com/payloadbay/payloadbay";
 export const docsUrl = "https://docs.payloadbay.dev";
+export const selfHostUrl = `${docsUrl}/get-started/installation`;
 export const brandUrl = "https://github.com/payloadbay/brand";
 export const discussionsUrl = "https://github.com/orgs/payloadbay/discussions";
 export const runnerUrl = "https://github.com/payloadbay/runner";
@@ -16,7 +17,7 @@ export const runnerUrl = "https://github.com/payloadbay/runner";
 export const navigation = [
   { label: "Docs", href: docsUrl },
   { label: "Pricing", href: "/pricing/" },
-  { label: "Self-hosting", href: "/self-hosting/" },
+  { label: "Self-hosting", href: selfHostUrl },
 ] as const;
 
 export const siteName = "Payload Bay";

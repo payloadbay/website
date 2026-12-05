@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const paths = ["", "pricing/", "self-hosting/", "license/", "brand/"];
+const paths = ["", "pricing/", "license/", "brand/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({ url: new URL(path, siteUrl).href }));

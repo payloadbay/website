@@ -8,8 +8,9 @@
     "build": "next build --webpack",
     "preview": "bun scripts/serve.mjs",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "bun run typecheck && bun scripts/check.mjs",
-    "og": "bun scripts/og.mjs"
+    "check": "bun run typecheck && bun test src && bun scripts/check.mjs",
+    "og": "bun scripts/og.mjs",
+    "test": "bun test src"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",

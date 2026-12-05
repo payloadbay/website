@@ -2,7 +2,7 @@
 
 The public website for [Payload Bay](https://payloadbay.dev). It is the entry
 point to the hosted app at https://app.payloadbay.dev and links to the
-documentation, the source, self-hosting, licensing and brand pages. It is not
+documentation, the source, licensing and brand pages. It is not
 included in the self-hosted application or its Docker images.
 
 Next.js (App Router) static export with public `@heroui/react` v3, Tailwind CSS
@@ -11,7 +11,7 @@ forms or third-party fonts are loaded. Product illustrations are coded mockups
 (HeroUI components and brand tokens, example data) and not images, so they stay
 sharp at any size and cannot go stale as pixels.
 
-Pages: home, pricing, self-hosting, license, brand and a 404 page. Documentation lives
+Pages: home, pricing, license, brand and a 404 page. Documentation lives
 on its own site, https://docs.payloadbay.dev (see `docsUrl` in `src/lib/site.ts`).
 
 ## Develop

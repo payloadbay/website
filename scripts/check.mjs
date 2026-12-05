@@ -10,7 +10,6 @@ const prefix = site.pathname.replace(/\/$/, "");
 const pages = [
   "index.html",
   "pricing/index.html",
-  "self-hosting/index.html",
   "license/index.html",
   "brand/index.html",
   "404.html",
