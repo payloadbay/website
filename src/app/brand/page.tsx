@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IconBrandGithub, IconCheck, IconX } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
-import { asset, brandUrl, doc } from "@/lib/site";
+import { asset, brandUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Brand",
@@ -59,7 +59,7 @@ export default function Brand() {
           <ButtonLink href={`${brandUrl}/blob/master/BRAND.md`} size="lg" variant="secondary">
             Brand guide
           </ButtonLink>
-          <ButtonLink href={doc("brand-usage.md")} size="lg" variant="tertiary">
+          <ButtonLink href="/docs/brand-usage/" size="lg" variant="tertiary">
             Brand usage notes
           </ButtonLink>
         </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { IconBrandGithub } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
-import { doc, sourceUrl } from "@/lib/site";
+import { sourceUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "License",
@@ -26,7 +26,7 @@ export default function License() {
           <ButtonLink href={`${sourceUrl}/blob/master/LICENSE`} size="lg">
             Read the license text
           </ButtonLink>
-          <ButtonLink href={doc("licensing-decision.md")} size="lg" variant="secondary">
+          <ButtonLink href="/docs/licensing-decision/" size="lg" variant="secondary">
             Licensing decision record
           </ButtonLink>
           <ButtonLink href={sourceUrl} size="lg" variant="tertiary">

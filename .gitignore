@@ -5,3 +5,6 @@ dist/
 out/
 *.tsbuildinfo
 next-env.d.ts
+.docs-cache/
+src/generated/
+public/docs-index.json

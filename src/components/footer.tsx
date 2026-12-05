@@ -5,7 +5,6 @@ import {
   asset,
   brandUrl,
   discussionsUrl,
-  doc,
   orgUrl,
   sourceUrl,
   tagline,
@@ -18,16 +17,16 @@ const groups = [
       { label: "Sign in", href: appUrl },
       { label: "Pricing", href: "/pricing/" },
       { label: "Self-hosting", href: "/self-hosting/" },
-      { label: "Release policy", href: doc("releases/policy.md") },
+      { label: "Release policy", href: "/docs/releases/policy/" },
     ],
   },
   {
     title: "Documentation",
     links: [
-      { label: "Docs index", href: "/docs/" },
-      { label: "API", href: doc("api.md") },
-      { label: "Single-container deployment", href: doc("deployment/single-container.md") },
-      { label: "Runner", href: doc("runner.md") },
+      { label: "Documentation", href: "/docs/" },
+      { label: "API", href: "/docs/api/" },
+      { label: "Single-container deployment", href: "/docs/deployment/single-container/" },
+      { label: "Runner", href: "/docs/runner/" },
     ],
   },
   {
@@ -59,9 +58,6 @@ export function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={asset("assets/logo.svg")} alt="Payload Bay" width={150} height={34} />
             <p>{tagline}</p>
-            <p className="text-muted">
-              Payload Bay is in alpha. The hosted instance is invitation only.
-            </p>
             <a className="nav-link" href={sourceUrl} rel="noopener">
               <IconBrandGithub size={18} aria-hidden="true" />
               payloadbay/payloadbay
@@ -91,7 +87,7 @@ export function Footer() {
           <a href={brandUrl} rel="noopener">
             brand repository
           </a>
-          . Screenshots show example data.
+          . Illustrations show example data.
         </p>
       </div>
     </footer>

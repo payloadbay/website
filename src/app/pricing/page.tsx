@@ -4,12 +4,12 @@ import { IconBrandGithub, IconCheck, IconLogin2 } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import { Faq, type FaqItem } from "@/components/faq";
-import { appUrl, discussionsUrl, doc, sourceUrl } from "@/lib/site";
+import { appUrl, discussionsUrl, sourceUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Hosted Payload Bay is in alpha and invitation only, with pricing not announced yet. Self-hosting is free and open source.",
+    "Self-hosting Payload Bay is free and open source. Hosted pricing has not been announced.",
   alternates: { canonical: "./" },
 };
 
@@ -17,58 +17,50 @@ const faq: FaqItem[] = [
   {
     question: "How much does the hosted version cost?",
     answer:
-      "Pricing has not been announced. The hosted instance is an invitation-only alpha. This page will show prices and limits once they exist. Until then, nothing here is a quote.",
-  },
-  {
-    question: "How do I get access to the hosted alpha?",
-    answer: (
-      <>
-        Registration is invitation only. If someone invited you, open the app
-        and sign in with the emailed one-time code. If you have no invitation,
-        ask in the{" "}
-        <a className="text-link" href={discussionsUrl} rel="noopener">
-          project discussions
-        </a>
-        .
-      </>
-    ),
+      "Pricing has not been announced. This page will list prices and limits once they exist.",
   },
   {
     question: "Is self-hosting really free?",
     answer: (
       <>
-        Yes. The software is open source under <code>AGPL-3.0-only</code> and
+        Yes. The software is open source under <code>AGPL-3.0-only</code>, and
         self-hosted usage has no default commercial quotas. You pay for your own
-        server, database and email sending. Read the{" "}
+        server, database and email. See the{" "}
         <Link className="text-link" href="/license/">
           license page
-        </Link>{" "}
-        for what the license requires.
+        </Link>
+        .
       </>
     ),
   },
   {
-    question: "Is the hosted alpha ready for production traffic?",
+    question: "What delivery guarantee does it give?",
     answer:
-      "No promise is made. It is an alpha. Expect rough edges and breaking changes. There is no uptime guarantee or service level agreement. Delivery is at-least-once, never exactly-once, so receivers should deduplicate.",
-  },
-  {
-    question: "Can I move from hosted to self-hosted later?",
-    answer:
-      "Both modes run the same software, so the concepts are the same. A migration path between instances is not documented yet, so do not plan on one.",
+      "At-least-once. A receiver can see the same event twice, so deduplicate on the delivery ID header.",
   },
   {
     question: "Who can see my data in the hosted version?",
     answer: (
       <>
-        In hosted mode, instance administrators do not automatically see
-        customer resources, events or secrets. Customer access starts with an
-        explicit grant. The{" "}
-        <a className="text-link" href={doc("permissions.md")} rel="noopener">
+        Instance administrators do not automatically see customer resources,
+        events or secrets. Access starts with an explicit grant. Details and
+        limits are in the{" "}
+        <Link className="text-link" href="/docs/permissions/">
           permissions documentation
-        </a>{" "}
-        describes this and its limits. It also notes that a hosted release
-        still needs an independent security review.
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    question: "Where can I ask questions?",
+    answer: (
+      <>
+        In the{" "}
+        <a className="text-link" href={discussionsUrl} rel="noopener">
+          project discussions
+        </a>
+        .
       </>
     ),
   },
@@ -79,11 +71,10 @@ export default function Pricing() {
     <>
       <div className="container page-head">
         <p className="eyebrow">Pricing</p>
-        <h1 className="h1">Hosted alpha, or free to self-host</h1>
+        <h1 className="h1">Hosted or self-hosted</h1>
         <p className="lead">
-          Hosted Payload Bay is an invitation-only alpha and has no announced
-          price. Self-hosting is free and open source. Pick the one that fits
-          how you want to operate it.
+          Self-hosting is free and open source. Hosted pricing has not been
+          announced yet.
         </p>
       </div>
 
@@ -96,35 +87,31 @@ export default function Pricing() {
             <h3 className="h3" id="hosted-title">
               Hosted
             </h3>
-            <p>Use the instance run by the project at app.payloadbay.dev.</p>
+            <p>Use the managed instance at app.payloadbay.dev.</p>
             <p className="price">
               Pricing not announced yet
               <br />
-              <small>No price or plan limits are published</small>
+              <small>No prices or plan limits published</small>
             </p>
             <ul className="check-list">
               <li>
                 <IconCheck size={18} aria-hidden="true" />
-                Alpha, invitation only
+                Nothing to install or maintain
               </li>
               <li>
                 <IconCheck size={18} aria-hidden="true" />
-                Sign in with an emailed one-time code
+                Forwarding, failover, retries and replay
               </li>
               <li>
                 <IconCheck size={18} aria-hidden="true" />
-                Forwarding to healthy targets, failover, replay
-              </li>
-              <li>
-                <IconCheck size={18} aria-hidden="true" />
-                No uptime guarantee during the alpha
+                Alpha status, no service level agreement
               </li>
             </ul>
             <span className="panel__spacer" />
             <div className="actions" style={{ marginTop: 8 }}>
               <ButtonLink href={appUrl} size="lg">
                 <IconLogin2 size={20} aria-hidden="true" />
-                Sign in or get started
+                Get started
               </ButtonLink>
             </div>
           </article>
@@ -199,11 +186,6 @@ export default function Pricing() {
                   <td>You</td>
                 </tr>
                 <tr>
-                  <th scope="row">Access</th>
-                  <td>Invitation only alpha</td>
-                  <td>You create the first owner with a one-time setup secret</td>
-                </tr>
-                <tr>
                   <th scope="row">Updates</th>
                   <td>Applied by the project</td>
                   <td>
@@ -225,7 +207,7 @@ export default function Pricing() {
                 </tr>
                 <tr>
                   <th scope="row">Scripts</th>
-                  <td>Not documented yet</td>
+                  <td>Not documented</td>
                   <td>Need the full installation with the executor, not the single container</td>
                 </tr>
                 <tr>
@@ -238,9 +220,9 @@ export default function Pricing() {
           </div>
           <p className="lead" style={{ fontSize: "0.95rem" }}>
             Instance owner access follows the deployment modes in the{" "}
-            <a className="text-link" href={doc("permissions.md")} rel="noopener">
+            <Link className="text-link" href="/docs/permissions/">
               permissions documentation
-            </a>
+            </Link>
             .
           </p>
         </div>
@@ -249,13 +231,13 @@ export default function Pricing() {
       <section className="section section--band" aria-labelledby="faq-title">
         <div className="container" style={{ maxWidth: 860 }}>
           <h2 className="h2" id="faq-title" style={{ marginBottom: 32 }}>
-            Questions about pricing and access
+            Questions
           </h2>
           <Faq items={faq} />
         </div>
       </section>
 
-      <CtaBand title="Try the hosted alpha or run your own" />
+      <CtaBand title="Start with either" />
     </>
   );
 }

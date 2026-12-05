@@ -1,158 +1,102 @@
 import type { Metadata } from "next";
-import { IconBook2, IconExternalLink } from "@tabler/icons-react";
+import Link from "next/link";
+import { IconBrandGithub, IconServer, IconApi, IconPlugConnected, IconLock } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
-import { brandUrl, doc, docsTree } from "@/lib/site";
+import { DocsSearch } from "@/components/docs-search";
+import { docGroups, docUrl, docsRef, docsRepo } from "@/lib/docs";
+import { sourceUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Documentation",
   description:
-    "Index of the Payload Bay documentation. The documents live in the project repository on GitHub.",
+    "Documentation for Payload Bay: installation, the API, permissions, the Runner and release policy.",
   alternates: { canonical: "./" },
 };
 
-type Entry = { label: string; href: string; text: string };
-
-const groups: { title: string; entries: Entry[] }[] = [
-  {
-    title: "Operate an instance",
-    entries: [
-      {
-        label: "Operator installation",
-        href: doc("deployment/README.md"),
-        text: "The full installation with app, worker, executor and PostgreSQL.",
-      },
-      {
-        label: "Single-container deployment",
-        href: doc("deployment/single-container.md"),
-        text: "The smaller alpha setup: one application container plus PostgreSQL.",
-      },
-      {
-        label: "Public instance checklist",
-        href: doc("deployment/public-instance.md"),
-        text: "Expose an invitation-only instance on the internet.",
-      },
-      {
-        label: "Bootstrap",
-        href: doc("deployment/bootstrap.md"),
-        text: "Create the first owner with the one-time setup secret.",
-      },
-      {
-        label: "Authentication",
-        href: doc("deployment/authentication.md"),
-        text: "How sign-in with emailed codes works.",
-      },
-      {
-        label: "Backup and retention",
-        href: doc("deployment/backup.md"),
-        text: "Back up the database and the encryption key, and test a restore.",
-      },
-    ],
-  },
-  {
-    title: "Use Payload Bay",
-    entries: [
-      {
-        label: "API",
-        href: doc("api.md"),
-        text: "Endpoints, forwarding to healthy targets, failover and broadcast mode.",
-      },
-      {
-        label: "Integration examples",
-        href: doc("integrations/examples.md"),
-        text: "Examples for connecting providers and applications.",
-      },
-      {
-        label: "Permissions",
-        href: doc("permissions.md"),
-        text: "Roles, grants and the hosted and self-hosted deployment modes.",
-      },
-      {
-        label: "Request protection",
-        href: doc("request-protection.md"),
-        text: "How incoming requests are limited and checked.",
-      },
-      {
-        label: "Runner (unreleased)",
-        href: doc("runner.md"),
-        text: "Outbound agent for receivers on private networks.",
-      },
-    ],
-  },
-  {
-    title: "Project",
-    entries: [
-      {
-        label: "Release policy",
-        href: doc("releases/policy.md"),
-        text: "Versioning, support and publication rules.",
-      },
-      {
-        label: "Licensing decision record",
-        href: doc("licensing-decision.md"),
-        text: "Current license state, options and trade-offs.",
-      },
-      {
-        label: "Brand usage",
-        href: doc("brand-usage.md"),
-        text: "Summary of the brand rules for contributors.",
-      },
-      {
-        label: "Brand guide",
-        href: `${brandUrl}/blob/master/BRAND.md`,
-        text: "Canonical logo, color and voice reference.",
-      },
-    ],
-  },
+const start = [
+  { icon: IconServer, title: "Self-host in one container", text: "Docker Compose with PostgreSQL.", slug: "deployment/single-container" },
+  { icon: IconApi, title: "API", text: "Endpoints, forwarding, failover and broadcast.", slug: "api" },
+  { icon: IconPlugConnected, title: "Runner", text: "Deliver to receivers on a private network.", slug: "runner" },
+  { icon: IconLock, title: "Permissions", text: "Roles, grants and deployment modes.", slug: "permissions" },
 ];
 
 export default function Docs() {
   return (
     <>
       <div className="container page-head">
-        <p className="eyebrow">Documentation</p>
-        <h1 className="h1">Read the docs on GitHub</h1>
+        <p className="eyebrow">Docs</p>
+        <h1 className="h1">Documentation</h1>
         <p className="lead">
-          The documentation lives in the project repository, next to the code
-          it describes. This page links to the main documents. Payload Bay is
-          an alpha, so some documents describe unreleased work and say so.
+          Install Payload Bay, send your first webhook and operate it. The
+          pages are synced from the product repository.
         </p>
-        <div className="actions">
-          <ButtonLink href={docsTree} size="lg">
-            <IconBook2 size={20} aria-hidden="true" />
-            Open the docs folder
-          </ButtonLink>
-          <ButtonLink href={doc("README.md")} size="lg" variant="secondary">
-            Documentation index
-          </ButtonLink>
+        <div className="docs-landing-search">
+          <DocsSearch id="docs-landing-search" />
         </div>
       </div>
 
-      {groups.map((group) => (
-        <section className="section section--tight" key={group.title} aria-labelledby={`g-${group.title}`.replace(/\s/g, "-")}>
-          <div className="container">
-            <h2 className="h2" id={`g-${group.title}`.replace(/\s/g, "-")} style={{ fontSize: "1.5rem", marginBottom: 24 }}>
-              {group.title}
-            </h2>
-            <ul className="grid grid--3" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-              {group.entries.map((entry) => (
-                <li key={entry.href}>
-                  <a className="panel" href={entry.href} rel="noopener" style={{ height: "100%" }}>
-                    <span className="h3" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      {entry.label}
-                      <IconExternalLink size={16} aria-hidden="true" />
-                      <span className="sr-only">(opens GitHub)</span>
-                    </span>
-                    <span style={{ color: "var(--muted)" }}>{entry.text}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ))}
+      <section className="section section--tight" aria-labelledby="start-title">
+        <div className="container">
+          <h2 className="h2" id="start-title" style={{ fontSize: "1.5rem", marginBottom: 24 }}>
+            Start here
+          </h2>
+          <ul className="grid grid--2 docs-start" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {start.map((item) => (
+              <li key={item.slug}>
+                <Link className="panel" href={docUrl(item.slug)} style={{ height: "100%" }}>
+                  <span className="icon-tile">
+                    <item.icon size={22} aria-hidden="true" />
+                  </span>
+                  <span className="h3">{item.title}</span>
+                  <span style={{ color: "var(--muted)" }}>{item.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <CtaBand title="Ready to try it" />
+      <section className="section section--tight" aria-labelledby="all-title">
+        <div className="container">
+          <h2 className="h2" id="all-title" style={{ fontSize: "1.5rem", marginBottom: 24 }}>
+            All pages
+          </h2>
+          <div className="grid grid--3">
+            {docGroups.map((group) => (
+              <div key={group.title}>
+                <h3 className="h3" style={{ marginBottom: 12 }}>
+                  {group.title}
+                </h3>
+                <ul className="docs-list">
+                  {group.docs.map((doc) => (
+                    <li key={doc.slug}>
+                      <Link className="text-link" href={docUrl(doc.slug)}>
+                        {doc.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="actions">
+            <ButtonLink href={sourceUrl} variant="tertiary">
+              <IconBrandGithub size={18} aria-hidden="true" />
+              Source on GitHub
+            </ButtonLink>
+          </div>
+          <p className="lead" style={{ fontSize: "0.9rem" }}>
+            Source of truth: <code className="code-inline">docs/</code> in{" "}
+            <a className="text-link" href={`https://github.com/${docsRepo}/tree/${docsRef}/docs`} rel="noopener">
+              {docsRepo} at {docsRef.slice(0, 7)}
+            </a>
+            . Internal engineering notes and dated reviews stay on GitHub only.
+          </p>
+        </div>
+      </section>
+
+      <CtaBand />
     </>
   );
 }

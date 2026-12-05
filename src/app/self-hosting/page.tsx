@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { IconBrandGithub, IconBook2 } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
-import { discussionsUrl, doc, sourceUrl } from "@/lib/site";
+import { discussionsUrl, sourceUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Self-hosting",
@@ -24,7 +25,7 @@ export default function SelfHosting() {
           so read the limits below before you use it.
         </p>
         <div className="actions">
-          <ButtonLink href={doc("deployment/single-container.md")} size="lg">
+          <ButtonLink href={"/docs/deployment/single-container/"} size="lg">
             <IconBook2 size={20} aria-hidden="true" />
             Full self-host guide
           </ButtonLink>
@@ -121,9 +122,9 @@ cd payloadbay`}</pre>
             </li>
             <li>
               Scripts need the{" "}
-              <a className="text-link" href={doc("deployment/README.md")} rel="noopener">
+              <Link className="text-link" href={"/docs/deployment/"}>
                 full operator installation
-              </a>
+              </Link>
               , which adds the executor.
             </li>
             <li>There is no uptime guarantee. Expect breaking changes.</li>
@@ -132,19 +133,19 @@ cd payloadbay`}</pre>
           <h2 className="h2">More guides</h2>
           <ul>
             <li>
-              <a className="text-link" href={doc("deployment/public-instance.md")} rel="noopener">
+              <Link className="text-link" href={"/docs/deployment/public-instance/"}>
                 Public instance checklist
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-link" href={doc("deployment/bootstrap.md")} rel="noopener">
+              <Link className="text-link" href={"/docs/deployment/bootstrap/"}>
                 Bootstrap and first owner
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-link" href={doc("deployment/backup.md")} rel="noopener">
+              <Link className="text-link" href={"/docs/deployment/backup/"}>
                 Backup
-              </a>
+              </Link>
             </li>
             <li>
               <a className="text-link" href={discussionsUrl} rel="noopener">
@@ -155,7 +156,7 @@ cd payloadbay`}</pre>
         </div>
       </section>
 
-      <CtaBand title="Prefer not to run it yourself" text="The hosted alpha is invitation only. Sign in if you have an invitation." />
+      <CtaBand title="Prefer not to run it yourself" text="Use the hosted app instead." />
     </>
   );
 }

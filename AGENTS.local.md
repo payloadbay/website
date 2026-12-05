@@ -18,11 +18,12 @@ Do not invent prices, customer testimonials, certification, SLA, billing feature
 or exactly-once delivery. Label illustrative event data as examples.
 
 Copy: plain, concrete sentences. No em-dashes or en-dashes, no emoji or Unicode
-symbols as icons, no marketing filler. Images are real screenshots of the running
-app with example data, never generated or stock art. Every page keeps the shared
+symbols as icons, no marketing filler. Product visuals are coded mockups built from HeroUI components
+and brand tokens with example data. No screenshots, generated art or stock images. Every page keeps the shared
 header and footer, with a sign in link to https://app.payloadbay.dev and links to
 the documentation, source, self-hosting, license and brand pages.
 
-Run `bun run build` and `bun run check` before committing; verify interactive
+Docs come from `payloadbay/payloadbay` through `docs.config.json` (pinned ref);
+see README.md. Run `bun run build` and `bun run check` before committing; verify interactive
 changes in a browser. Use issue-number branches and the organization PR template.
 Never commit credentials, real webhook data or generated node_modules/dist.
