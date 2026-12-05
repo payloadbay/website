@@ -1,0 +1,34 @@
+{
+  "dashboard-desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "event-desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "attempts-desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "routes-desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "health-desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "dashboard-mobile": {
+    "width": 780,
+    "height": 1688
+  },
+  "event-mobile": {
+    "width": 780,
+    "height": 1688
+  },
+  "attempts-mobile": {
+    "width": 780,
+    "height": 1688
+  }
+}

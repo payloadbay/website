@@ -28,7 +28,8 @@ application server; the website DNS change must not affect them.
 
 After DNS propagates:
 
-1. Set workflow `SITE_URL` to `https://payloadbay.dev/` and rebuild.
+1. Set workflow `SITE_URL` to `https://payloadbay.dev/` and rebuild. The Next.js
+   `basePath`, canonical URLs, sitemap and social image URLs follow it.
 2. Enable Enforce HTTPS once GitHub issues the certificate.
 3. Verify the root site, www redirect, assets and canonical/social links.
 
