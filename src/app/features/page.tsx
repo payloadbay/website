@@ -10,7 +10,7 @@ import {
   Illustration,
   InspectorWindow,
   RouteWindow,
-  RunnerWindow,
+  CraneWindow,
   SourcesWindow,
   TeamWindow,
 } from "@/components/mockups";
@@ -20,14 +20,14 @@ import {
   getStartedUrl,
   installUrl,
   permissionsDocsUrl,
-  runnerDocsUrl,
+  craneDocsUrl,
   selfHostUrl,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "What Payload Bay does: receive and route webhooks, inspect delivery attempts and replay, target groups and Runner targets, teams and projects, and self-hosting.",
+    "What Payload Bay does: receive and route webhooks, inspect delivery attempts and replay, target groups and Crane targets, teams and projects, and self-hosting.",
   alternates: { canonical: "./" },
 };
 
@@ -72,17 +72,17 @@ const groups: Group[] = [
   },
   {
     id: "targets",
-    title: "Target groups and Runner targets",
+    title: "Target groups and Crane targets",
     lead: "Group targets, and reach receivers that have no public address.",
     points: [
-      "Target groups that can mix public URLs and Runner targets",
-      "The Runner connects out from your network, so no inbound port is opened",
+      "Target groups that can mix public URLs and Crane targets",
+      "Crane connects out from your network, so no inbound port is opened",
       "Deliver to localhost or a private network without a tunnel",
-      "A Runner target counts as healthy while its Runner is connected",
+      "A Crane target counts as healthy while its Crane is connected",
     ],
-    caption: "Illustration of target groups and the Runner delivery path to a receiver on localhost",
-    visuals: [<GroupsWindow key="g" />, <RunnerWindow key="u" />],
-    link: { href: runnerDocsUrl, label: "How the Runner works" },
+    caption: "Illustration of target groups and the Crane delivery path to a receiver on localhost",
+    visuals: [<GroupsWindow key="g" />, <CraneWindow key="u" />],
+    link: { href: craneDocsUrl, label: "How Crane works" },
   },
   {
     id: "team",

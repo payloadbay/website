@@ -21,14 +21,14 @@ import {
   InspectorWindow,
   PhoneCard,
   RouteWindow,
-  RunnerWindow,
+  CraneWindow,
 } from "@/components/mockups";
 import {
   appUrl,
   discussionsUrl,
   failoverDocsUrl,
   replayDocsUrl,
-  runnerDocsUrl,
+  craneDocsUrl,
   selfHostUrl,
 } from "@/lib/site";
 
@@ -187,11 +187,11 @@ export default function Home() {
             </FeatureCard>
             <FeatureCard
               title="Reach private receivers"
-              text="The Runner connects out from your network and picks up events, so a receiver on localhost or a LAN needs no public address."
-              link={{ href: runnerDocsUrl, label: "How the Runner works" }}
+              text="Crane connects out from your network and picks up events, so a receiver on localhost or a LAN needs no public address."
+              link={{ href: craneDocsUrl, label: "How Crane works" }}
             >
-              <Illustration caption="Illustration of the Runner delivery path from Payload Bay to a receiver on localhost">
-                <RunnerWindow />
+              <Illustration caption="Illustration of the Crane delivery path from Payload Bay to a receiver on localhost">
+                <CraneWindow />
               </Illustration>
             </FeatureCard>
             <FeatureCard

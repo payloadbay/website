@@ -239,9 +239,9 @@ export function PhoneCard() {
   );
 }
 
-export function RunnerWindow() {
+export function CraneWindow() {
   return (
-    <Window title="Runner">
+    <Window title="Crane">
       <div className="mock__detail">
         <div className="mock__heading mock__heading--small">Delivery path</div>
         <ol className="mock__targets">
@@ -252,7 +252,7 @@ export function RunnerWindow() {
           </li>
           <li>
             <span className="mock__num">2</span>
-            <span className="mock__host">Runner on your network</span>
+            <span className="mock__host">Crane on your network</span>
             <Status tone="success">Connected</Status>
             <span className="mock__failover">
               <IconArrowDown size={14} />
@@ -310,7 +310,7 @@ export function SourcesWindow() {
 
 const groups = [
   { name: "Primary", members: "api.example.test, backup.example.test", tone: "success" as const, label: "Healthy" },
-  { name: "Local development", members: "Laptop (Runner)", tone: "success" as const, label: "Connected" },
+  { name: "Local development", members: "Laptop (Crane)", tone: "success" as const, label: "Connected" },
   { name: "Staging", members: "staging.example.test", tone: "warning" as const, label: "Degraded" },
 ];
 
@@ -333,7 +333,7 @@ export function GroupsWindow() {
         </ol>
         <p className="mock__note">
           <IconRoute size={16} />
-          A group can mix public URLs and Runner targets.
+          A group can mix public URLs and Crane targets.
         </p>
       </div>
     </Window>
