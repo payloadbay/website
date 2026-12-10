@@ -14,11 +14,11 @@ export const installUrl = `${docsUrl}/self-hosting/installation`;
 export const getStartedUrl = `${docsUrl}/get-started`;
 export const replayDocsUrl = `${docsUrl}/using/api#versions-replay-and-filters`;
 export const failoverDocsUrl = `${docsUrl}/using/api#forwarding-to-healthy-targets`;
-export const runnerDocsUrl = `${docsUrl}/runner/overview`;
+export const craneDocsUrl = `${docsUrl}/crane/overview`;
 export const permissionsDocsUrl = `${docsUrl}/using/permissions`;
 export const brandUrl = "https://github.com/payloadbay/brand";
 export const discussionsUrl = "https://github.com/orgs/payloadbay/discussions";
-export const runnerUrl = "https://github.com/payloadbay/runner";
+export const craneUrl = "https://github.com/payloadbay/crane";
 
 export const navigation = [
   { label: "Docs", href: docsUrl },

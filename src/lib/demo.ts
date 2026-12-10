@@ -87,8 +87,8 @@ export function initialState(): DemoState {
         path: "/hooks/payments",
         source: "Payments",
         time: "12:04:18",
-        target: "Laptop (Runner)",
-        attempts: [{ n: 1, target: "Laptop (Runner)", status: 200, ms: 120 }],
+        target: "Laptop (Crane)",
+        attempts: [{ n: 1, target: "Laptop (Crane)", status: 200, ms: 120 }],
       },
       {
         id: "evt_1003",
@@ -105,8 +105,8 @@ export function initialState(): DemoState {
         path: "/hooks/payments",
         source: "Payments",
         time: "12:02:40",
-        target: "Laptop (Runner)",
-        attempts: [{ n: 1, target: "Laptop (Runner)", status: 200, ms: 96 }],
+        target: "Laptop (Crane)",
+        attempts: [{ n: 1, target: "Laptop (Crane)", status: 200, ms: 96 }],
       },
       {
         id: "evt_1001",
@@ -150,7 +150,7 @@ export function toggleReceiver(state: DemoState): DemoState {
 export function sendTest(state: DemoState): DemoState {
   const seconds = state.seconds + TIME_STEP;
   const id = `evt_${state.seq}`;
-  const target = "Laptop (Runner)";
+  const target = "Laptop (Crane)";
   const event: DemoEvent = {
     id,
     method: "POST",
