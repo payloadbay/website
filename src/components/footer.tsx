@@ -6,6 +6,7 @@ import {
   docsUrl,
   selfHostUrl,
   sourceUrl,
+  statusUrl,
   tagline,
 } from "@/lib/site";
 
@@ -26,6 +27,7 @@ const groups = [
       { label: "Documentation", href: docsUrl },
       { label: "GitHub", href: sourceUrl },
       { label: "Discussions", href: discussionsUrl },
+      { label: "Status", href: statusUrl },
     ],
   },
   {
