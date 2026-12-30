@@ -11,7 +11,7 @@ import {
   IconServer,
   IconWebhook,
 } from "@tabler/icons-react";
-import { AlphaChip } from "@/components/alpha-chip";
+import { BetaChip } from "@/components/beta-chip";
 import { ButtonLink } from "@/components/button-link";
 import { FeatureCard, OptionCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
@@ -82,7 +82,7 @@ export default function Home() {
         <div className="container">
           <div className="hero__copy">
             <p className="eyebrow eyebrow--hero">
-              <AlphaChip />
+              <BetaChip />
               <span>Open source webhook gateway</span>
             </p>
             <h1 className="h1" id="hero-title">
@@ -225,11 +225,11 @@ export default function Home() {
               icon={<IconCloud size={20} aria-hidden="true" />}
               label={
                 <>
-                  Hosted <AlphaChip />
+                  Hosted <BetaChip />
                 </>
               }
               title="Let us run it"
-              text="Nothing to install or operate. Access is by invitation while the hosted service is in alpha."
+              text="Nothing to install or operate. Access is by invitation while the hosted service is in beta."
               points={[
                 "The same Payload Bay you can run yourself",
                 "Feedback goes straight to the maintainers",
@@ -252,9 +252,9 @@ export default function Home() {
               icon={<IconServer size={20} aria-hidden="true" />}
               label="Self-hosted"
               title="Run it yourself"
-              text="Free and open source under the AGPL. Run it on your own server and keep your data with you."
+              text="Free to run on your own server, so your data stays with you. Paid editions add features for companies."
               points={[
-                "No license fee and no usage limits from us",
+                "Free without usage limits from us",
                 "Your server, your data, your backups",
                 "A step by step installation guide",
               ]}
@@ -264,8 +264,8 @@ export default function Home() {
                     <IconServer size={18} aria-hidden="true" />
                     Self-hosting guide
                   </ButtonLink>
-                  <ButtonLink href="/license/" variant="secondary">
-                    License
+                  <ButtonLink href="/pricing/" variant="secondary">
+                    Compare editions
                   </ButtonLink>
                 </>
               }

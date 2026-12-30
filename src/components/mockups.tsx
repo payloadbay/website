@@ -343,7 +343,7 @@ export function GroupsWindow() {
 const members = [
   { name: "Alex Example", role: "Owner" },
   { name: "Sam Example", role: "Admin" },
-  { name: "Robin Example", role: "Member" },
+  { name: "Robin Example", role: "Viewer" },
 ];
 
 export function TeamWindow() {

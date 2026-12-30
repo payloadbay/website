@@ -14,7 +14,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Is it open source?",
         answer:
-          "Yes. Payload Bay is licensed AGPL-3.0-only. See the [license page](/license/) for what that means in practice.",
+          "Yes, under AGPL-3.0-only. The code for the paid editions is public too, but has its own license and needs a license key to use. See the [license page](/license/) for what that means in practice.",
       },
     ],
   },
@@ -24,12 +24,27 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the difference between hosted and self-hosted?",
         answer:
-          "Both run the same software. Hosted means we run it and nothing needs installing. Access is by invitation during the alpha. Self-hosted means you run it on your own server and look after your own data, backups and updates. The [self-hosting guide](https://docs.payloadbay.dev/self-hosting) covers the setup.",
+          "Both run the same software. Hosted means we run it and nothing needs installing. Access is by invitation during the beta. Self-hosted means you run it on your own server and look after your own data, backups and updates. The [self-hosting guide](https://docs.payloadbay.dev/self-hosting) covers the setup.",
       },
       {
         question: "Is there a free tier, and what will hosting cost?",
         answer:
-          "Self-hosting is free, you only pay for your own server. Hosted pricing is coming soon and has not been decided, see the [pricing page](/pricing/).",
+          "Self-hosting is free, you only pay for your own server. The paid editions Business and Enterprise add features for companies. Their prices and the hosted pricing have not been decided, see the [pricing page](/pricing/).",
+      },
+    ],
+  },
+  {
+    title: "Editions",
+    items: [
+      {
+        question: "Which features need a paid edition?",
+        answer:
+          "From v0.2.0, Business adds the roles Admin, Operator and Viewer, the audit log and required passkeys. Enterprise adds custom permissions. Everything about receiving, delivering and replaying events stays free, without limits. The [editions guide](https://docs.payloadbay.dev/self-hosting/editions) has the full list.",
+      },
+      {
+        question: "What happens when a license expires?",
+        answer:
+          "Events keep flowing, and everyone keeps their role and permissions. Only giving out new paid roles and viewing the audit log pause until you enter a new license.",
       },
     ],
   },

@@ -2,10 +2,10 @@
 
 import { Chip } from "@heroui/react";
 
-export function AlphaChip() {
+export function BetaChip() {
   return (
     <Chip size="sm" color="accent" variant="soft">
-      <Chip.Label>Alpha</Chip.Label>
+      <Chip.Label>Beta</Chip.Label>
     </Chip>
   );
 }

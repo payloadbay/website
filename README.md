@@ -29,9 +29,10 @@ bun run og         # regenerate public/assets/social.png (needs Playwright, see 
 
 ## Content and brand
 
-Product behavior comes from `payloadbay/payloadbay`. Do not advertise planned
-paid plans, prices, or enterprise licenses as shipped. Pricing is shown
-as coming soon until the maintainer publishes it.
+Product behavior comes from `payloadbay/payloadbay`. The pricing page follows its
+`docs/editions.md`: what belongs to Free, Business and Enterprise, and what is
+only planned. Do not advertise planned features as shipped, and show prices as
+undecided until the maintainer publishes them.
 
 Mockups in `src/components/mockups.tsx` use example data (`example.test` hosts).
 They illustrate the product and are hidden from assistive technology. Do not add
