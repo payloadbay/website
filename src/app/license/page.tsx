@@ -8,15 +8,16 @@ import { sourceUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "License",
   description:
-    "Payload Bay is open source under the GNU Affero General Public License v3.0 (AGPL-3.0-only).",
+    "Payload Bay is open source under the GNU Affero General Public License v3.0 (AGPL-3.0-only). Code for the paid editions has its own license.",
   alternates: { canonical: "./" },
 };
 
 const facts = [
-  "Payload Bay is licensed AGPL-3.0-only with the unmodified license text.",
-  "Commercial use, modification and resale are permitted under that license.",
+  "Payload Bay is licensed AGPL-3.0-only with the unmodified license text, except for the code of the paid editions.",
+  "Commercial use, modification and resale are permitted under the AGPL.",
+  "The code for the Business and Enterprise editions is public, but using it needs a license key.",
   "Applications that only exchange webhooks with Payload Bay are not automatically covered by it.",
-  "Contributions are accepted under the same license.",
+  "Contributions are accepted under the same license and a contributor license agreement.",
   "Dependencies and fonts keep their own licenses.",
 ];
 
@@ -34,6 +35,9 @@ export default function License() {
         <div className="actions">
           <ButtonLink href={`${sourceUrl}/blob/master/LICENSE`} size="lg">
             Read the license
+          </ButtonLink>
+          <ButtonLink href={`${sourceUrl}/blob/master/packages/domain/src/ee/LICENSE`} size="lg" variant="secondary">
+            Paid editions license
           </ButtonLink>
           <ButtonLink href={sourceUrl} size="lg" variant="tertiary">
             <IconBrandGithub size={20} aria-hidden="true" />

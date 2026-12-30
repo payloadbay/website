@@ -10,6 +10,7 @@ export const orgUrl = "https://github.com/payloadbay";
 export const sourceUrl = "https://github.com/payloadbay/payloadbay";
 export const docsUrl = "https://docs.payloadbay.dev";
 export const selfHostUrl = `${docsUrl}/self-hosting`;
+export const editionsDocsUrl = `${docsUrl}/self-hosting/editions`;
 export const installUrl = `${docsUrl}/self-hosting/installation`;
 export const getStartedUrl = `${docsUrl}/get-started`;
 export const replayDocsUrl = `${docsUrl}/using/api#versions-replay-and-filters`;

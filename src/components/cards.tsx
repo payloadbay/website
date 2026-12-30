@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Card } from "@heroui/react";
-import { IconArrowRight, IconCheck } from "@tabler/icons-react";
+import { IconArrowRight, IconCheck, IconClockHour4 } from "@tabler/icons-react";
 
 /* A feature with its illustration on top, then the copy and one link. */
 export function FeatureCard({
@@ -35,13 +35,14 @@ export function FeatureCard({
   );
 }
 
-/* One way to run Payload Bay: hosted or self-hosted. */
+/* One way to run Payload Bay, or one edition. Planned points get a clock instead of a check. */
 export function OptionCard({
   icon,
   label,
   title,
   text,
   points,
+  planned = [],
   actions,
 }: {
   icon: ReactNode;
@@ -49,6 +50,7 @@ export function OptionCard({
   title: string;
   text: string;
   points: string[];
+  planned?: string[];
   actions: ReactNode;
 }) {
   return (
@@ -67,6 +69,12 @@ export function OptionCard({
             <li key={point}>
               <IconCheck size={18} aria-hidden="true" />
               {point}
+            </li>
+          ))}
+          {planned.map((point) => (
+            <li key={point}>
+              <IconClockHour4 size={18} aria-hidden="true" className="check-list__planned" />
+              Planned: {point}
             </li>
           ))}
         </ul>
