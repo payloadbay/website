@@ -76,7 +76,7 @@ export default function Pricing() {
               icon={<IconUserCheck size={20} aria-hidden="true" />}
               label="Registered"
               title="No cost, with your email address"
-              text="Leave your email address so we can warn you about important security updates. As a thank you, you get two extras. From v0.3.0."
+              text="Leave your email address so we can warn you about important security updates. As a thank you, you get two extras."
               points={[
                 "Everything in Free",
                 "The audit log of the last 7 days",
@@ -94,7 +94,7 @@ export default function Pricing() {
               icon={<IconBriefcase size={20} aria-hidden="true" />}
               label="Business"
               title="€49 a month or €490 a year"
-              text="For companies where several people run Payload Bay with different responsibilities. For one installation, plus tax. Keys from here work from v0.3.0."
+              text="For companies where several people run Payload Bay with different responsibilities. For one installation, plus tax."
               points={[
                 "Everything in Registered",
                 "The roles Admin, Operator and Viewer",
@@ -161,8 +161,7 @@ export default function Pricing() {
             <p className="lead">
               We run Payload Bay for you. Every plan has all features and no
               limit on users. The hosted app is in beta and open by invitation.
-              Once you are in, you choose the plan in the app. Paid plans start
-              with v0.3.0.
+              Once you are in, you choose the plan in the app.
             </p>
           </div>
           <div className="edition-grid">
