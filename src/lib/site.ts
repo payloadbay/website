@@ -20,6 +20,13 @@ export const permissionsDocsUrl = `${docsUrl}/using/permissions`;
 export const brandUrl = "https://github.com/payloadbay/brand";
 export const statusUrl = "https://status.payloadbay.dev";
 export const discussionsUrl = "https://github.com/orgs/payloadbay/discussions";
+/* Checkout pages at Creem. The key is shown right after the purchase. */
+const checkout = (product: string) => `https://www.creem.io/payment/${product}`;
+export const checkoutUrls = {
+  registered: checkout("prod_7ABVaMMRGAm1Vmn0HPgWCh"),
+  businessMonthly: checkout("prod_1okxSKdOAslml4uVNSBMb9"),
+  businessYearly: checkout("prod_6ptSvzkyYTl1Ep8H043Cux"),
+};
 export const craneUrl = "https://github.com/payloadbay/crane";
 
 export const navigation = [

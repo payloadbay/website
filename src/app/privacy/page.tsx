@@ -49,9 +49,16 @@ const sections: LegalSection[] = [
   {
     title: "Purchases",
     content: [
-      "Paid plans and licenses are sold by Creem as merchant of record. Creem handles checkout, payment, tax, invoices and refunds under its own [privacy policy](https://www.creem.io/privacy). We never receive your card details.",
+      "Paid plans and all licenses, including the free Registered license, are sold by Creem as merchant of record. Creem handles checkout, payment, tax, invoices and refunds under its own [privacy policy](https://www.creem.io/privacy). We never receive your card details.",
       "From the app we send Creem your email address and the ID of your organization, so that the purchase can be assigned. From Creem we receive the plan, its status, the billing dates and customer and subscription references. We need them to provide what you paid for and to keep legally required records (Article 6(1)(b) and (c) GDPR).",
       "If you leave a checkout before paying, Creem can send you a reminder by email. You can unsubscribe in that email.",
+    ],
+  },
+  {
+    title: "License checks of your own installation",
+    content: [
+      "An installation with a license sends the license key and a random ID of the installation to licenses.payloadbay.dev when you activate the license, once an hour after that and when you remove it. It sends no events, no names and no usage numbers. An installation without a license never contacts this server.",
+      "Our server passes the key and the ID on to Creem to check that the license is valid and paid (Article 6(1)(b) GDPR). It keeps neither of them. It counts requests per network address for up to five minutes to prevent abuse (Article 6(1)(f) GDPR).",
     ],
   },
   {

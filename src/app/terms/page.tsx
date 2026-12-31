@@ -29,7 +29,7 @@ const sections: LegalSection[] = [
   {
     title: "Licenses for your own installation",
     content: [
-      "A paid license unlocks the features of its edition for one installation, for as long as it is paid. You may not pass the license key on or publish it.",
+      "A paid license unlocks the features of its edition for one installation, for as long as it is paid. You may use the key on a second installation for testing or for moving to another server. The free Registered license does not end. You may not pass the license key on or publish it.",
       "You run the installation yourself and are responsible for the server, backups and updates.",
       "When a license ends, events keep flowing and everyone keeps their role and permissions. The paid features pause until there is a new license.",
     ],
@@ -58,7 +58,7 @@ const sections: LegalSection[] = [
     title: "Prices and payment",
     content: [
       "Current prices are on the [pricing page](/pricing/) and are shown again before you pay. Tax is added where it applies.",
-      "Purchases are handled by Creem as merchant of record. Creem is the seller, charges you and issues the invoice, and its terms apply to the payment.",
+      "Purchases and free registrations are handled by Creem as merchant of record. Creem is the seller, charges you and issues the invoice, and its terms apply to the payment.",
       "Subscriptions renew at the end of each period, monthly or yearly, until you cancel. We announce a price change at least 30 days ahead. It applies from the next period, and you can cancel before then.",
       "If a payment fails, Creem tries again. If it stays unpaid, the subscription ends.",
     ],

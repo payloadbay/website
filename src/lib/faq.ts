@@ -29,7 +29,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Is there a free tier, and what will hosting cost?",
         answer:
-          "Self-hosting is free, you only pay for your own server. The paid editions Business and Enterprise add features for companies. Business costs 49 euros a month or 490 euros a year for each installation, plus tax, and Enterprise is priced on request. Paid plans for the hosted app are not on sale yet. See the [pricing page](/pricing/).",
+          "Self-hosting is free, you only pay for your own server. A free registration with your email address adds a few extras, and the paid editions Business and Enterprise add features for companies. Business costs 49 euros a month or 490 euros a year for each installation, plus tax, and Enterprise is priced on request. The hosted app has a free plan with 10,000 events a month, and paid plans start at 19 euros a month plus tax. See the [pricing page](/pricing/).",
       },
     ],
   },
@@ -37,14 +37,19 @@ export const faqGroups: FaqGroup[] = [
     title: "Editions",
     items: [
       {
-        question: "Which features need a paid edition?",
+        question: "Which features need a license?",
         answer:
-          "From v0.2.0, Business adds the roles Admin, Operator and Viewer, the audit log and required passkeys. Enterprise adds custom permissions. Everything about receiving, delivering and replaying events stays free, without limits. The [editions guide](https://docs.payloadbay.dev/self-hosting/editions) has the full list.",
+          "The free Registered license adds the audit log of the last 7 days and required passkeys. Business adds the roles Admin, Operator and Viewer and the whole audit log. Enterprise adds custom permissions. Everything about receiving, delivering and replaying events stays free, without limits. The [editions guide](https://docs.payloadbay.dev/self-hosting/editions) has the full list.",
       },
       {
-        question: "What happens when a license expires?",
+        question: "How do I get and use a license?",
         answer:
-          "Events keep flowing, and everyone keeps their role and permissions. Only giving out new paid roles and viewing the audit log pause until you enter a new license.",
+          "Choose the edition on the [pricing page](/pricing/). Creem, our seller, shows the license key right after the checkout, also for the free one. Enter it in your installation under Administration. Your server then checks the license with us every hour, so it needs an internet connection.",
+      },
+      {
+        question: "What happens when a license ends?",
+        answer:
+          "Events keep flowing, and everyone keeps their role and permissions. Only giving out new paid roles and viewing the audit log pause until there is a valid license again.",
       },
     ],
   },
