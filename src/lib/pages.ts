@@ -6,5 +6,8 @@ export const pagePaths = [
   "pricing/",
   "faq/",
   "license/",
+  "terms/",
+  "privacy/",
+  "imprint/",
   "brand/",
 ] as const;

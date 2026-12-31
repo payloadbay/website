@@ -57,6 +57,13 @@ export default function License() {
             ))}
           </ul>
           <p>
+            Buying a license is covered by the{" "}
+            <Link className="text-link" href="/terms/">
+              terms of service
+            </Link>
+            .
+          </p>
+          <p>
             Logos and the name have no separate trademark policy yet. See the{" "}
             <Link className="text-link" href="/brand/">
               brand page

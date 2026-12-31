@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { supportEmail } from "@/lib/operator";
 import {
   appUrl,
   asset,
@@ -28,11 +29,15 @@ const groups = [
       { label: "GitHub", href: sourceUrl },
       { label: "Discussions", href: discussionsUrl },
       { label: "Status", href: statusUrl },
+      { label: "Email support", href: `mailto:${supportEmail}` },
     ],
   },
   {
     title: "Legal",
     links: [
+      { label: "Terms of service", href: "/terms/" },
+      { label: "Privacy policy", href: "/privacy/" },
+      { label: "Imprint", href: "/imprint/" },
       { label: "License", href: "/license/" },
       { label: "Brand", href: "/brand/" },
       { label: "Security policy", href: "https://github.com/payloadbay/.github/security/policy" },
@@ -56,7 +61,7 @@ export function Footer() {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    {/^https?:/.test(link.href) ? (
+                    {/^(https?|mailto):/.test(link.href) ? (
                       <a href={link.href} rel="noopener">
                         {link.label}
                       </a>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { IconBrandGithub } from "@tabler/icons-react";
+import { IconBrandGithub, IconMail } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
 import { faqGroups } from "@/lib/faq";
+import { supportEmail } from "@/lib/operator";
 import { discussionsUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -46,12 +47,18 @@ export default function FaqPage() {
               </section>
             ))}
             <p className="faq-more">
-              Still stuck? Ask in the project discussions.
+              Still stuck? Write to us, or ask in the project discussions.
             </p>
-            <ButtonLink href={discussionsUrl} variant="secondary">
-              <IconBrandGithub size={18} aria-hidden="true" />
-              GitHub Discussions
-            </ButtonLink>
+            <div className="actions">
+              <ButtonLink href={`mailto:${supportEmail}`} variant="secondary">
+                <IconMail size={18} aria-hidden="true" />
+                {supportEmail}
+              </ButtonLink>
+              <ButtonLink href={discussionsUrl} variant="tertiary">
+                <IconBrandGithub size={18} aria-hidden="true" />
+                GitHub Discussions
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>

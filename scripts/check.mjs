@@ -10,6 +10,9 @@ const pages = [
   "pricing/index.html",
   "faq/index.html",
   "license/index.html",
+  "terms/index.html",
+  "privacy/index.html",
+  "imprint/index.html",
   "brand/index.html",
   "404.html",
 ];
@@ -21,6 +24,8 @@ for (const page of pages) {
   assert(html.includes('<html lang="en"'), `${page}: lang`);
   assert(html.includes('name="viewport"'), `${page}: viewport`);
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${page}: one h1`);
+  for (const path of ["terms", "privacy", "imprint"]) assert(html.includes(`href="${prefix}/${path}/"`), `${page}: link to ${path}`);
+  assert(!/\[(operator name|street|postal code and city|VAT ID)\]/.test(html), `${page}: operator details are missing, fill in src/lib/operator.ts`);
   assert(html.includes("<main"), `${page}: main landmark`);
   assert(html.includes("<header"), `${page}: header landmark`);
   assert(html.includes("<footer"), `${page}: footer landmark`);
