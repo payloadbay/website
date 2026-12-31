@@ -5,17 +5,19 @@ import {
   IconBuilding,
   IconHome,
   IconLogin2,
+  IconMail,
   IconMessageCircle,
   IconServer,
 } from "@tabler/icons-react";
 import { ButtonLink } from "@/components/button-link";
 import { OptionCard } from "@/components/cards";
+import { supportEmail } from "@/lib/operator";
 import { appUrl, discussionsUrl, editionsDocsUrl, selfHostUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Self-hosting Payload Bay is free, without usage limits. Business and Enterprise add features for companies. Their prices are not decided yet.",
+    "Self-hosting Payload Bay is free, without usage limits. Business costs 49 euros a month or 490 euros a year for each installation. Enterprise is priced on request.",
   alternates: { canonical: "./" },
 };
 
@@ -66,26 +68,26 @@ export default function Pricing() {
             <OptionCard
               icon={<IconBriefcase size={20} aria-hidden="true" />}
               label="Business"
-              title="Price not decided yet"
-              text="For companies where several people run Payload Bay with different responsibilities."
+              title="€49 a month or €490 a year"
+              text="For companies where several people run Payload Bay with different responsibilities. For one installation, plus tax."
               points={[
                 "Everything in Free",
                 "The roles Admin, Operator and Viewer",
                 "An audit log that shows who did what",
                 "Require passkeys in an organization",
-                "Help by email",
+                "Help by email within three business days",
               ]}
               actions={
-                <ButtonLink href={discussionsUrl} variant="secondary">
-                  <IconMessageCircle size={18} aria-hidden="true" />
-                  Ask about Business
+                <ButtonLink href={`mailto:${supportEmail}?subject=Business%20license`} variant="secondary">
+                  <IconMail size={18} aria-hidden="true" />
+                  Order by email
                 </ButtonLink>
               }
             />
             <OptionCard
               icon={<IconBuilding size={20} aria-hidden="true" />}
               label="Enterprise"
-              title="Price not decided yet"
+              title="Price on request"
               text="For organizations with their own sign-in, permission and audit requirements."
               points={[
                 "Everything in Business",
@@ -98,9 +100,9 @@ export default function Pricing() {
                 "your own branding",
               ]}
               actions={
-                <ButtonLink href={discussionsUrl} variant="secondary">
-                  <IconMessageCircle size={18} aria-hidden="true" />
-                  Ask about Enterprise
+                <ButtonLink href={`mailto:${supportEmail}?subject=Enterprise%20license`} variant="secondary">
+                  <IconMail size={18} aria-hidden="true" />
+                  Ask for an offer
                 </ButtonLink>
               }
             />
@@ -111,6 +113,14 @@ export default function Pricing() {
             <Link className="text-link" href={editionsDocsUrl}>
               editions guide
             </Link>
+            . Payments are handled by Creem, and the{" "}
+            <Link className="text-link" href="/terms/">
+              terms of service
+            </Link>{" "}
+            apply. Questions before you buy? Write to{" "}
+            <a className="text-link" href={`mailto:${supportEmail}`}>
+              {supportEmail}
+            </a>
             .
           </p>
         </div>
@@ -123,8 +133,8 @@ export default function Pricing() {
               Hosted by us
             </h2>
             <p className="lead">
-              The hosted app is in beta and open by invitation. Its pricing has
-              not been decided yet.
+              The hosted app is in beta and open by invitation. Paid
+              plans for it are not on sale yet.
             </p>
             <div className="actions">
               <ButtonLink href={appUrl} size="lg">

@@ -14,7 +14,7 @@ type Props = {
 };
 
 export function isExternal(href: string) {
-  return /^https?:\/\//.test(href);
+  return /^(https?:\/\/|mailto:)/.test(href);
 }
 
 export function ButtonLink({

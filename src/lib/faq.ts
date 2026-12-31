@@ -29,7 +29,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Is there a free tier, and what will hosting cost?",
         answer:
-          "Self-hosting is free, you only pay for your own server. The paid editions Business and Enterprise add features for companies. Their prices and the hosted pricing have not been decided, see the [pricing page](/pricing/).",
+          "Self-hosting is free, you only pay for your own server. The paid editions Business and Enterprise add features for companies. Business costs 49 euros a month or 490 euros a year for each installation, plus tax, and Enterprise is priced on request. Paid plans for the hosted app are not on sale yet. See the [pricing page](/pricing/).",
       },
     ],
   },
@@ -74,7 +74,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Where can I ask something that is not listed here?",
         answer:
-          "In the [project discussions](https://github.com/orgs/payloadbay/discussions), or read the [documentation](https://docs.payloadbay.dev).",
+          "Write to [support@payloadbay.dev](mailto:support@payloadbay.dev). We answer within three business days. You can also ask in the [project discussions](https://github.com/orgs/payloadbay/discussions), or read the [documentation](https://docs.payloadbay.dev).",
       },
     ],
   },
