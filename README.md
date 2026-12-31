@@ -1,50 +1,75 @@
+<p align="center">
+  <a href="https://payloadbay.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/payloadbay/brand/master/dist/logo/payloadbay-logo-dark-transparent.svg">
+      <img src="https://raw.githubusercontent.com/payloadbay/brand/master/dist/logo/payloadbay-logo-transparent.svg" alt="Payload Bay" width="420">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <strong>The source of payloadbay.dev</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/payloadbay/website/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/payloadbay/website/pages.yml?branch=master&style=flat-square&label=site&labelColor=09182B" alt="Website on master"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-156FDE?style=flat-square&labelColor=09182B" alt="License: AGPL-3.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://payloadbay.dev"><strong>Open the website</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://docs.payloadbay.dev"><strong>Documentation</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/payloadbay/payloadbay"><strong>Payload Bay</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/orgs/payloadbay/discussions"><strong>Discussions</strong></a>
+</p>
+
 # Payload Bay website
 
-The public website for [Payload Bay](https://payloadbay.dev). It is the entry
-point to the hosted app at https://app.payloadbay.dev and links to the
-documentation, the source, licensing and brand pages. It is not
-included in the self-hosted application or its Docker images.
+This repository holds the public website. It explains the product, shows the prices and leads to the [hosted app](https://app.payloadbay.dev), the [documentation](https://docs.payloadbay.dev) and the source. It is not part of the self-hosted application or its Docker images.
 
-Next.js (App Router) static export with public `@heroui/react` v3, Tailwind CSS
-v4, the canonical Payload Bay theme and Tabler icons. No analytics, cookies,
-forms or third-party fonts are loaded. Product illustrations are coded mockups
-(HeroUI components and brand tokens, example data) and not images, so they stay
-sharp at any size and cannot go stale as pixels.
+The site is a static export of Next.js (App Router) with the public `@heroui/react` v3, Tailwind CSS v4, the Payload Bay theme and Tabler icons. It has no forms, sets no cookies and loads no analytics or third-party fonts.
 
-Pages: home, pricing, license, brand and a 404 page. Documentation lives
-on its own site, https://docs.payloadbay.dev (see `docsUrl` in `src/lib/site.ts`).
+## Pages
+
+| Path                                | Contents                                               |
+| ----------------------------------- | ------------------------------------------------------ |
+| `/`                                 | What Payload Bay does                                  |
+| `/features/`                        | The features in detail                                 |
+| `/pricing/`                         | Editions for self-hosting and plans for the hosted app |
+| `/faq/`                             | Common questions                                       |
+| `/license/`                         | The software license in plain words                    |
+| `/brand/`                           | Logos and colors                                       |
+| `/terms/`, `/privacy/`, `/imprint/` | Legal pages                                            |
 
 ## Develop
 
-Bun 1.3.14:
+You need Bun 1.3.14.
 
 ```sh
 bun install --frozen-lockfile
 bun run dev        # http://localhost:4174/
 bun run build      # static export to dist/
-bun run check      # typecheck and checks on the exported files
+bun run check      # typecheck, tests and checks on the exported files
 bun run preview    # serve dist/ on port 4174
 bun run og         # regenerate public/assets/social.png (needs Playwright, see scripts/og.mjs)
 ```
 
-## Content and brand
+A push to `master` publishes the site to GitHub Pages. [`DOMAIN.md`](DOMAIN.md) covers DNS and the custom domain.
 
-Product behavior comes from `payloadbay/payloadbay`. The pricing page follows its
-`docs/editions.md`: what belongs to Free, Business and Enterprise, and what is
-only planned. Do not advertise planned features as shipped, and show prices as
-undecided until the maintainer publishes them.
+## Change the content
 
-Mockups in `src/components/mockups.tsx` use example data (`example.test` hosts).
-They illustrate the product and are hidden from assistive technology. Do not add
-screenshots, generated art or stock images.
+- **Product claims** come from [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay). The pricing page follows its [editions guide](https://github.com/payloadbay/payloadbay/blob/master/docs/editions.md). Never present a planned feature as available, and only show prices the maintainer has published.
+- **Pictures of the product** are coded mockups in `src/components/mockups.tsx`, built from HeroUI components with example data (`example.test` hosts). They stay sharp at any size and are hidden from assistive technology. Do not add screenshots, generated art or stock images.
+- **Brand files** in `public/assets` and `public/brand` are unchanged copies from [payloadbay/brand](https://github.com/payloadbay/brand). Change them there.
+- **The social image** `public/assets/social.png` is rendered from the `/og/` page with `bun run og`.
 
-Brand files in `public/assets` and `public/brand` are unchanged copies from
-[payloadbay/brand](https://github.com/payloadbay/brand). Edit the upstream
-sources instead of creating competing brand assets here. The social image
-`public/assets/social.png` is rendered from the `/og/` page (coded mockup and brand
-logo) with `bun run og`. The local Inter font file comes from `@fontsource-variable/inter` 5.3.0; its
-OFL notice is retained in `public/assets/INTER-LICENSE.txt`.
+## Contributing
 
-See the organization contribution and security policies. This website source
-uses AGPL-3.0-only; see LICENSE. Dependency and font notices retain their
-original terms.
+Read the [contribution guidelines](https://github.com/payloadbay/.github/blob/master/CONTRIBUTING.md) before you start something larger, and [report security problems privately](https://github.com/payloadbay/.github/security/policy).
+
+## License
+
+The source of this website is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`). Dependencies and fonts keep their own licenses. The local Inter font comes from `@fontsource-variable/inter` 5.3.0, with its license in [`public/assets/INTER-LICENSE.txt`](public/assets/INTER-LICENSE.txt).
