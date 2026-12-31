@@ -160,8 +160,8 @@ export default function Pricing() {
             </h2>
             <p className="lead">
               We run Payload Bay for you. Every plan has all features and no
-              limit on users. The hosted app is in beta and open by invitation.
-              Once you are in, you choose the plan in the app.
+              limit on users. The hosted app is in beta and open to everyone.
+              You start on the free plan and can change it in the app.
             </p>
           </div>
           <div className="edition-grid">

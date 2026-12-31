@@ -21,7 +21,7 @@ const sections: LegalSection[] = [
   {
     title: "The hosted app",
     content: [
-      "We run Payload Bay for you. It is in beta and open by invitation. Features can change, and we do not promise a certain availability. We announce planned interruptions on the [status page](https://status.payloadbay.dev) when we can.",
+      "We run Payload Bay for you. It is in beta and open to everyone. Features can change, and we do not promise a certain availability. We announce planned interruptions on the [status page](https://status.payloadbay.dev) when we can.",
       "Deliveries are made at least once. A receiver can get the same event twice and has to handle that.",
       "Your plan decides how many events you can receive in a month and how long completed events are kept. When the monthly limit is reached, new events are not accepted until the next month or a bigger plan. Keep your own copy of data you need for longer.",
     ],

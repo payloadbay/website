@@ -34,6 +34,7 @@ const sections: LegalSection[] = [
         "your organizations, roles and notification settings",
         "a record of who changed what in an organization",
       ],
+      "Before we send a sign-in code, a security check runs in your browser to keep out automated sign-ups. It runs on our own server and processes your network address and technical details of your browser (Article 6(1)(f) GDPR). We also count requests per network address to prevent abuse.",
       "We send you emails that belong to the service, such as sign-in codes, invitations and alerts you turned on.",
       "The app uses only the cookies and browser storage it needs, for your session, sign-in and display settings.",
     ],

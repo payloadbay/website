@@ -229,11 +229,11 @@ export default function Home() {
                 </>
               }
               title="Let us run it"
-              text="Nothing to install or operate. Access is by invitation while the hosted service is in beta."
+              text="Nothing to install or operate. Create an account with your email address. The hosted service is in beta."
               points={[
                 "The same Payload Bay you can run yourself",
                 "Feedback goes straight to the maintainers",
-                "Pricing is coming soon",
+                "Free plan with 10,000 events a month",
               ]}
               actions={
                 <>
