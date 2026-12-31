@@ -13,7 +13,7 @@ const inter = localFont({
 
 const title = "Payload Bay | A safe landing place for every event";
 const description =
-  "Payload Bay receives webhooks, stores the original request, forwards it to a healthy target and lets you inspect and replay every delivery. Open source and self-hostable. The hosted beta is invitation only.";
+  "Payload Bay receives webhooks, stores the original request, forwards it to a healthy target and lets you inspect and replay every delivery. Open source and self-hostable. The hosted app is in beta and open to everyone.";
 const socialImage = new URL("assets/social.png", siteUrl).href;
 
 export const metadata: Metadata = {

@@ -24,7 +24,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What is the difference between hosted and self-hosted?",
         answer:
-          "Both run the same software. Hosted means we run it and nothing needs installing. Access is by invitation during the beta. Self-hosted means you run it on your own server and look after your own data, backups and updates. The [self-hosting guide](https://docs.payloadbay.dev/self-hosting) covers the setup.",
+          "Both run the same software. Hosted means we run it and nothing needs installing. It is in beta and open to everyone. Self-hosted means you run it on your own server and look after your own data, backups and updates. The [self-hosting guide](https://docs.payloadbay.dev/self-hosting) covers the setup.",
       },
       {
         question: "Is there a free tier, and what will hosting cost?",
