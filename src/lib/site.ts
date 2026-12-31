@@ -18,6 +18,7 @@ export const failoverDocsUrl = `${docsUrl}/using/api#forwarding-to-healthy-targe
 export const craneDocsUrl = `${docsUrl}/crane/overview`;
 export const permissionsDocsUrl = `${docsUrl}/using/permissions`;
 export const brandUrl = "https://github.com/payloadbay/brand";
+export const donateUrl = "https://donate.payloadbay.dev";
 export const statusUrl = "https://status.payloadbay.dev";
 export const discussionsUrl = "https://github.com/orgs/payloadbay/discussions";
 /* Checkout pages at Creem. The key is shown right after the purchase. */
