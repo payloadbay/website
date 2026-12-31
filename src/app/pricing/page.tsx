@@ -51,9 +51,6 @@ export default function Pricing() {
             <h2 className="h2" id="editions-title">
               Editions for self-hosting
             </h2>
-            <p className="lead">
-              Licenses from this page need v0.3.0 or newer.
-            </p>
           </div>
           <div className="edition-grid">
             <OptionCard
@@ -79,7 +76,7 @@ export default function Pricing() {
               icon={<IconUserCheck size={20} aria-hidden="true" />}
               label="Registered"
               title="No cost, with your email address"
-              text="For everyone who runs Payload Bay alone or in a small team and wants a bit more."
+              text="Leave your email address so we can warn you about important security updates. As a thank you, you get two extras. From v0.3.0."
               points={[
                 "Everything in Free",
                 "The audit log of the last 7 days",
@@ -97,7 +94,7 @@ export default function Pricing() {
               icon={<IconBriefcase size={20} aria-hidden="true" />}
               label="Business"
               title="€49 a month or €490 a year"
-              text="For companies where several people run Payload Bay with different responsibilities. For one installation, plus tax."
+              text="For companies where several people run Payload Bay with different responsibilities. For one installation, plus tax. Keys from here work from v0.3.0."
               points={[
                 "Everything in Registered",
                 "The roles Admin, Operator and Viewer",
@@ -164,7 +161,8 @@ export default function Pricing() {
             <p className="lead">
               We run Payload Bay for you. Every plan has all features and no
               limit on users. The hosted app is in beta and open by invitation.
-              Once you are in, you choose the plan in the app.
+              Once you are in, you choose the plan in the app. Paid plans start
+              with v0.3.0.
             </p>
           </div>
           <div className="edition-grid">

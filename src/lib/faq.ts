@@ -42,6 +42,11 @@ export const faqGroups: FaqGroup[] = [
           "The free Registered license adds the audit log of the last 7 days and required passkeys. Business adds the roles Admin, Operator and Viewer and the whole audit log. Enterprise adds custom permissions. Everything about receiving, delivering and replaying events stays free, without limits. The [editions guide](https://docs.payloadbay.dev/self-hosting/editions) has the full list.",
       },
       {
+        question: "Why should I register if self-hosting is free?",
+        answer:
+          "We can't see who runs Payload Bay on their own server, so we can't warn anyone about a serious security problem. If you register, we can write to you. In return you get the audit log of the last 7 days and required passkeys. We send no advertising to this address, and without registration nothing is taken away from you.",
+      },
+      {
         question: "How do I get and use a license?",
         answer:
           "Choose the edition on the [pricing page](/pricing/). Creem, our seller, shows the license key right after the checkout, also for the free one. Enter it in your installation under Administration. Your server then checks the license with us every hour, so it needs an internet connection.",
