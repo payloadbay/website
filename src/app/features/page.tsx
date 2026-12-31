@@ -90,7 +90,7 @@ const groups: Group[] = [
     lead: "Keep sources and targets organised and decide who can see them.",
     points: [
       "Separate projects for separate applications or environments",
-      "Invite members and give each a role. From v0.2.0, roles other than Owner need a Business license",
+      "Invite members and give each a role. Roles other than Owner need a Business license",
       "One place to see every source, target and event in a project",
     ],
     caption: "Illustration of a team page listing members and their roles",
