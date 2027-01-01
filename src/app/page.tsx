@@ -5,7 +5,6 @@ import {
   IconCode,
   IconDatabase,
   IconLogin2,
-  IconMessageCircle,
   IconRepeat,
   IconRoute,
   IconServer,
@@ -25,7 +24,6 @@ import {
 } from "@/components/mockups";
 import {
   appUrl,
-  discussionsUrl,
   failoverDocsUrl,
   replayDocsUrl,
   craneDocsUrl,
@@ -241,9 +239,8 @@ export default function Home() {
                     <IconLogin2 size={18} aria-hidden="true" />
                     Sign in
                   </ButtonLink>
-                  <ButtonLink href={discussionsUrl} variant="secondary">
-                    <IconMessageCircle size={18} aria-hidden="true" />
-                    Ask for access
+                  <ButtonLink href="/pricing/" variant="secondary">
+                    See the plans
                   </ButtonLink>
                 </>
               }

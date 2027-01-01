@@ -23,7 +23,7 @@ const sections: LegalSection[] = [
     content: [
       "We run Payload Bay for you. It is in beta and open to everyone. Features can change, and we do not promise a certain availability. We announce planned interruptions on the [status page](https://status.payloadbay.dev) when we can.",
       "Deliveries are made at least once. A receiver can get the same event twice and has to handle that.",
-      "Your plan decides how many events you can receive in a month and how long completed events are kept. When the monthly limit is reached, new events are not accepted until the next month or a bigger plan. Keep your own copy of data you need for longer.",
+      "Your plan decides how many events you can receive in a month and how long completed events are kept. On the free plan, new events are not accepted once the monthly limit is reached, until the next month or a bigger plan. On a paid plan, events beyond the limit are accepted and charged at the price for extra events shown on the [pricing page](/pricing/) and in the app. You can set a limit for them or turn them off at any time. Keep your own copy of data you need for longer.",
     ],
   },
   {
@@ -59,7 +59,7 @@ const sections: LegalSection[] = [
     content: [
       "Current prices are on the [pricing page](/pricing/) and are shown again before you pay. Tax is added where it applies.",
       "Purchases and free registrations are handled by Creem as merchant of record. Creem is the seller, charges you and issues the invoice, and its terms apply to the payment.",
-      "Subscriptions renew at the end of each period, monthly or yearly, until you cancel. We announce a price change at least 30 days ahead. It applies from the next period, and you can cancel before then.",
+      "Subscriptions renew at the end of each period, monthly or yearly, until you cancel. Extra events are charged separately after the end of each period, also when you cancel. We announce a price change at least 30 days ahead. It applies from the next period, and you can cancel before then.",
       "If a payment fails, Creem tries again. If it stays unpaid, the subscription ends.",
     ],
   },
