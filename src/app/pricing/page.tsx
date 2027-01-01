@@ -7,7 +7,6 @@ import {
   IconKey,
   IconLogin2,
   IconMail,
-  IconMessageCircle,
   IconRocket,
   IconServer,
   IconUserCheck,
@@ -15,7 +14,7 @@ import {
 import { ButtonLink } from "@/components/button-link";
 import { OptionCard } from "@/components/cards";
 import { supportEmail } from "@/lib/operator";
-import { appUrl, checkoutUrls, discussionsUrl, editionsDocsUrl, selfHostUrl } from "@/lib/site";
+import { appUrl, checkoutUrls, editionsDocsUrl, selfHostUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -171,19 +170,14 @@ export default function Pricing() {
               title="No cost"
               text="For trying it out and for small projects."
               points={["10,000 events a month", "Completed events are kept for 3 days"]}
-              actions={
-                <ButtonLink href={discussionsUrl}>
-                  <IconMessageCircle size={18} aria-hidden="true" />
-                  Ask for access
-                </ButtonLink>
-              }
+              actions={signIn}
             />
             <OptionCard
               icon={<IconRocket size={20} aria-hidden="true" />}
               label="Starter"
               title="€19 a month"
               text="For projects that run every day. Plus tax."
-              points={["250,000 events a month", "Completed events are kept for 7 days"]}
+              points={["250,000 events a month", "Extra events for €3 per 100,000, plus tax", "Completed events are kept for 7 days"]}
               actions={signIn}
             />
             <OptionCard
@@ -191,7 +185,7 @@ export default function Pricing() {
               label="Business"
               title="€79 a month"
               text="For companies with many events. Plus tax."
-              points={["2 million events a month", "Completed events are kept for 30 days"]}
+              points={["2 million events a month", "Extra events for €2 per 100,000, plus tax", "Completed events are kept for 30 days"]}
               actions={signIn}
             />
             <OptionCard
@@ -209,9 +203,11 @@ export default function Pricing() {
             />
           </div>
           <p className="lead" style={{ marginTop: 32 }}>
-            When the events of a month are used up, new ones are rejected until
-            the next month or until you choose a bigger plan. You never pay more
-            than the price of your plan.
+            On Starter and Business, events beyond your plan are still accepted.
+            You pay only for the ones you use, after the month you paid for. You
+            can set a limit or turn extra events off in the app. On the free
+            plan, new events are rejected until the next month or until you
+            choose a bigger plan.
           </p>
         </div>
       </section>
