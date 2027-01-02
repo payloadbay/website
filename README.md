@@ -30,6 +30,8 @@
 
 # Payload Bay website
 
+[Payload Bay](https://github.com/payloadbay/payloadbay) is an open-source webhook gateway: it receives webhooks, stores them and delivers them to your app, even if the app is offline or has no public address.
+
 This repository holds the public website. It explains the product, shows the prices and leads to the [hosted app](https://app.payloadbay.dev), the [documentation](https://docs.payloadbay.dev) and the source. It is not part of the self-hosted application or its Docker images.
 
 The site is a static export of Next.js (App Router) with the public `@heroui/react` v3, Tailwind CSS v4, the Payload Bay theme and Tabler icons. It has no forms, sets no cookies and loads no analytics or third-party fonts.
